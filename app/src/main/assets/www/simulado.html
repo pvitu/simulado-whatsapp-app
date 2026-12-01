@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulado · Implementação Técnica WhatsApp Business</title>
+<style>
+:root{
+  --bg:#f4f6f9; --card:#ffffff; --ink:#1c2430; --muted:#5d6b7d; --line:#dde3ea;
+  --brand:#0b5cad; --brand-soft:#e7f0fb; --ok:#1d7a46; --ok-soft:#e5f4ec;
+  --bad:#b3362f; --bad-soft:#fbeceb; --warn:#a86a00; --warn-soft:#fff4de;
+  --radius:12px; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#eef1f5;padding:.1em .35em;border-radius:5px;word-break:break-word}
+pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8em;background:#0f1722;color:#dbe6f3;padding:14px;border-radius:10px;overflow:auto;white-space:pre-wrap;line-height:1.5}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 60px}
+.topbar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:860px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.topbar h1{font-size:15px;margin:0;font-weight:650;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:13px;color:var(--muted);background:#eef1f5;border-radius:999px;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.progress{height:4px;background:var(--line)}
+.progress>div{height:100%;background:var(--brand);width:0;transition:width .25s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.hero h2{margin:0 0 6px;font-size:26px;line-height:1.25}
+.hero p{color:var(--muted);margin:6px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:13px;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.check{display:flex;gap:10px;align-items:center;font-size:15px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 16px;font-weight:600}
+.btn:hover{border-color:#b8c3d0}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.qnum{font-size:14px;font-weight:650;color:var(--brand)}
+.hint{font-size:13px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:3px 10px;font-weight:600}
+.qtext{font-size:17px;margin:0 0 18px}
+.choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:13px 14px;margin:0 0 10px;color:var(--ink)}
+.choice:hover{border-color:#a9bdd6;background:#fafcff}
+.choice .mk{flex:none;width:22px;height:22px;border:2px solid #9aa8b8;margin-top:1px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff}
+.choice.radio .mk{border-radius:50%}
+.choice.multi .mk{border-radius:5px}
+.choice.sel{border-color:var(--brand);background:var(--brand-soft)}
+.choice.sel .mk{background:var(--brand);border-color:var(--brand)}
+.choice .lt{flex:none;font-weight:700;color:var(--muted);width:18px}
+.nav{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap}
+.nav .r{display:flex;gap:10px}
+.flag.on{background:var(--warn-soft);border-color:#e7c47a;color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:14px}
+.grid button{height:40px;border-radius:8px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:var(--muted);position:relative}
+.grid button.ans{background:var(--brand-soft);border-color:#a9c6ea;color:var(--brand)}
+.grid button.cur{outline:2px solid var(--brand);outline-offset:1px}
+.grid button.flg::after{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.grid button.right{background:var(--ok-soft);border-color:#9fd3b5;color:var(--ok)}
+.grid button.wrong{background:var(--bad-soft);border-color:#eab3ae;color:var(--bad)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+details.panel{margin-top:16px}
+details.panel summary{cursor:pointer;color:var(--muted);font-size:14px;font-weight:600}
+.score{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.ring{--p:0;--c:var(--ok);width:150px;height:150px;border-radius:50%;flex:none;background:conic-gradient(var(--c) calc(var(--p)*1%),#e8edf2 0);display:grid;place-items:center}
+.ring>div{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font-size:32px;line-height:1;color:var(--ink)}
+.ring span{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-weight:700;border-radius:999px;padding:5px 12px;font-size:14px}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+h3{margin:28px 0 12px;font-size:19px}
+.topic{display:grid;grid-template-columns:1fr 120px 52px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.topic:last-child{border-bottom:0}
+.bar{height:8px;background:#e8edf2;border-radius:99px;overflow:hidden}
+.bar>div{height:100%;border-radius:99px}
+.topic .pct{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.study{border-left:4px solid var(--bad);background:var(--bad-soft);border-radius:8px;padding:12px 14px;margin:0 0 10px}
+.study.mid{border-color:var(--warn);background:var(--warn-soft)}
+.study b{display:block;margin-bottom:3px}
+.study small{color:var(--muted);display:block;margin-top:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.filters .btn{padding:6px 12px;font-size:14px}
+.filters .btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.rev{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px;background:#fff}
+.rev.ok{border-left:4px solid var(--ok)}
+.rev.no{border-left:4px solid var(--bad)}
+.rev .h{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:8px;flex-wrap:wrap}
+.rev ul{list-style:none;padding:0;margin:10px 0}
+.rev li{padding:7px 10px;border-radius:8px;margin-bottom:5px;font-size:14px;display:flex;gap:8px}
+.rev li.c{background:var(--ok-soft);color:#14502f;font-weight:600}
+.rev li.x{background:var(--bad-soft);color:#7b231e;text-decoration:line-through}
+.rev li .ic{flex:none;width:18px}
+.exp{background:#f6f8fb;border-radius:8px;padding:10px 12px;font-size:14px}
+.tag{font-size:12px;background:#eef1f5;border-radius:999px;padding:2px 8px}
+.modal{position:fixed;inset:0;background:rgba(15,23,34,.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal.show{display:flex}
+.modal .card{max-width:440px}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+@media(max-width:560px){
+  .stats{grid-template-columns:1fr 1fr}
+  .topic{grid-template-columns:1fr 70px 44px}
+  .hero h2{font-size:22px}
+  .nav .r{width:100%}
+  .nav .r .btn{flex:1}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar hidden" id="topbar">
+  <div class="in">
+    <h1>Simulado · Implementação Técnica WhatsApp Business</h1>
+    <span class="pill" id="answeredPill">0/60</span>
+    <span class="pill" id="timer">00:00</span>
+  </div>
+  <div class="progress"><div id="prog"></div></div>
+</div>
+
+<div class="wrap">
+
+  <!-- INÍCIO -->
+  <section id="start" class="card hero">
+    <h2>Simulado: Implementação Técnica do WhatsApp Business</h2>
+    <p>Prova de treino com 60 questões no formato da certificação Meta Certified WhatsApp Business Technical Implementation.</p>
+    <div class="stats">
+      <div class="stat"><b>60</b><span>questões</span></div>
+      <div class="stat"><b>70%</b><span>nota mínima (42 acertos)</span></div>
+      <div class="stat"><b>12</b><span>temas (BTP)</span></div>
+    </div>
+    <p class="muted" style="font-size:14px">Questões de múltipla escolha. Nas de "Escolha duas", a resposta só conta se as duas estiverem certas. Você pode navegar, marcar questões para revisar e entregar quando quiser.</p>
+    <div class="opts">
+      <label class="check"><input type="checkbox" id="optShuffleQ" checked> Embaralhar a ordem das questões</label>
+      <label class="check"><input type="checkbox" id="optShuffleO" checked> Embaralhar as alternativas</label>
+      <label class="check">Tempo limite:
+        <select id="optTime" style="font:inherit;padding:4px 6px;border-radius:8px;border:1px solid var(--line)">
+          <option value="0">Sem limite (cronômetro)</option>
+          <option value="60">60 minutos</option>
+          <option value="90">90 minutos</option>
+          <option value="120">120 minutos</option>
+        </select>
+      </label>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" id="btnStart">Iniciar prova</button>
+      <button class="btn hidden" id="btnResume">Continuar prova em andamento</button>
+    </div>
+  </section>
+
+  <!-- PROVA -->
+  <section id="exam" class="hidden">
+    <div class="card">
+      <div class="meta">
+        <span class="qnum" id="qnum">Questão 1 de 60</span>
+        <span class="hint hidden" id="qhint">Escolha duas</span>
+      </div>
+      <div class="qtext" id="qtext"></div>
+      <div id="choices"></div>
+      <div class="nav">
+        <button class="btn flag" id="btnFlag">⚑ Marcar para revisar</button>
+        <div class="r">
+          <button class="btn" id="btnPrev">← Anterior</button>
+          <button class="btn primary" id="btnNext">Próxima →</button>
+        </div>
+      </div>
+      <details class="panel" id="navPanel">
+        <summary>Mapa das questões</summary>
+        <div class="grid" id="grid"></div>
+        <div class="legend">
+          <span><i style="background:var(--brand-soft);border:1px solid #a9c6ea"></i>Respondida</span>
+          <span><i style="background:#fff;border:1px solid var(--line)"></i>Em branco</span>
+          <span><i style="background:var(--warn);border-radius:50%"></i>Marcada</span>
+        </div>
+      </details>
+    </div>
+    <div style="text-align:right;margin-top:14px">
+      <button class="btn primary" id="btnFinish">Entregar prova</button>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="score">
+        <div class="ring" id="ring"><div><span><b id="pct">0%</b><br>de acertos</span></div></div>
+        <div>
+          <span class="badge" id="badge"></span>
+          <h2 style="margin:10px 0 4px;font-size:22px" id="resTitle"></h2>
+          <p class="muted" style="margin:0" id="resSub"></p>
+          <p class="muted" style="margin:4px 0 0;font-size:14px" id="resTime"></p>
+        </div>
+      </div>
+
+      <h3>Temas para estudar mais</h3>
+      <div id="studyList"></div>
+
+      <h3>Desempenho por tema</h3>
+      <div id="topicList"></div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+        <button class="btn primary" id="btnRetry">Refazer a prova</button>
+        <button class="btn" id="btnRetryWrong">Refazer só as que errei</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h3 style="margin-top:0">Relatório de erros</h3>
+      <p class="muted" style="margin:0 0 12px;font-size:14px" id="histInfo"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn primary" id="btnDownload">⬇ Baixar / compartilhar relatório</button>
+        <button class="btn" id="btnCopy">Copiar relatório</button>
+        <button class="btn ghost" id="btnClearHist">Limpar histórico</button>
+      </div>
+      <p class="muted" style="margin:10px 0 0;font-size:13px" id="dlMsg"></p>
+      <textarea id="copyBox" class="hidden" readonly style="width:100%;height:180px;margin-top:10px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px"></textarea>
+    </div>
+
+    <h3>Revisão das questões</h3>
+    <div class="filters" id="filters">
+      <button class="btn on" data-f="all">Todas</button>
+      <button class="btn" data-f="wrong">Só as erradas</button>
+      <button class="btn" data-f="right">Só as certas</button>
+      <button class="btn" data-f="flag">Marcadas</button>
+    </div>
+    <div id="review"></div>
+  </section>
+</div>
+
+<!-- CONFIRMAÇÃO -->
+<div class="modal" id="modal">
+  <div class="card">
+    <h3 style="margin-top:0">Entregar a prova?</h3>
+    <p id="modalText" class="muted"></p>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button class="btn" id="btnCancel">Voltar</button>
+      <button class="btn primary" id="btnConfirm">Entregar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOPICS = {
+  T1:  {nome: "BTP1.01 · Definir requisitos técnicos", guia: "Guia p. 4–9", dica: "Revise quando usar Flows (coleta estruturada / dados sensíveis com data endpoint), Local Storage (residência de dados), combinação chatbot + agente humano e CTWA como ponto de entrada."},
+  T2:  {nome: "BTP1.02 · Escopo e sequência do projeto", guia: "Guia p. 7–9 e 43–44", dica: "Revise marcos de implementação, papéis parceiro x cliente, precificação por mensagem (desde abr/2025) e limites de mensagens no nível do portfólio."},
+  T3:  {nome: "BTP2.01 · Contas e permissões comerciais", guia: "Guia p. 10–15, 26–29 e 74–75", dica: "Revise tipos de usuário e funções no Meta Business Suite, acesso a ativos de clientes, verificação da empresa (endereço físico, 10 min a 14 dias úteis), limites de não verificados e linha de crédito."},
+  T4:  {nome: "BTP2.02 · Configurar o app e passar na Análise do App", guia: "Guia p. 16–17 e 30–36", dica: "Revise o tipo de app Business, a ordem de criação, as permissões whatsapp_business_management/messaging e o screencast em vídeo por permissão."},
+  T5:  {nome: "BTP2.03 · Cadastro incorporado e migração", guia: "Guia p. 18–20 e 72", dica: "Revise o fluxo do Embedded Signup (code → token), verificação por SMS/voz, migração (2FA desativada, business verificado) e por que migrar via cadastro incorporado."},
+  T6:  {nome: "BTP2.04 · Anúncios de clique para o WhatsApp e API de Conversões", guia: "Guia p. 6 e 37–41", dica: "Revise requisitos do CTWA (Página vinculada + criativos), objeto referral/ctwa_clid e quando ele não é enviado, posicionamentos e permissões da API de Conversões."},
+  T7:  {nome: "BTP2.05 · Configurar servidor de webhook", guia: "Guia p. 21–25", dica: "Revise campos assináveis, estrutura JSON, 200 OK assíncrono, capacidade (3x enviados + 1x recebidos), assinatura com App Secret, allowlist de IPs e certificado TLS válido."},
+  T8:  {nome: "BTP3.01 · Criar modelos de marketing, utilidade e autenticação", guia: "Guia p. 42–53", dica: "Revise categorias, allow_category_change, o que pode ser editado após aprovação, bloqueio de nome por 30 dias e o modelo de oferta por tempo limitado."},
+  T9:  {nome: "BTP3.02 · Enviar tipos básicos de mensagens", guia: "Guia p. 42–43 e 54–60", dica: "Revise janela de 24h, componentes e botões dos modelos, catálogo sem variantes, ordem de entrega (aguardar delivered) e TTL."},
+  T10: {nome: "BTP4.01 · Manutenção de qualidade", guia: "Guia p. 52–53 e 64–66", dica: "Revise status de qualidade (pausado, sinalizado, desativado), taxa de leitura como fator principal e regularidade (pacing) dos modelos."},
+  T11: {nome: "BTP4.02 · Solução de problemas comuns", guia: "Guia p. 67–73", dica: "Revise códigos de erro (190, 131005, 132000, 132001), tratamento por code/details, limites de números e funções necessárias para faturamento."},
+  T12: {nome: "BTP4.03 · Processos de escalonamento do suporte Meta", guia: "Guia p. 76–77", dica: "Revise qual canal usar: desenvolvedor não corporativo → Suporte ao desenvolvedor + Comunidade; parceiro de soluções/gerenciado → Suporte Direto. Nunca compartilhe o token: use a resposta do depurador."}
+};
+
+// o = opções, c = índices corretos (0-based), t = tema, src = origem
+const QUESTIONS = [
+// ===================== SIMULADO OFICIAL (30) =====================
+{t:"T8", src:"Simulado", q:`Um parceiro criou o modelo abaixo pela API de Gerenciamento do WhatsApp Business e a Meta o aprovou:
+<pre>{ "name": "seasonal_promotion", "language": "en_US", "category": "MARKETING",
+  "components": [
+    { "type": "HEADER", "format": "TEXT", "text": "Our Summer Sale is on!" },
+    { "type": "BODY", "text": "Shop now and use code 25OFF to get 25% off of all merchandise." },
+    { "type": "FOOTER", "text": "Use the buttons below to manage your marketing subscriptions" },
+    { "type": "BUTTONS", "buttons": [ { "type": "QUICK_REPLY", "text": "Unsubscribe from All" } ] } ] }</pre>
+Quais partes deste modelo podem ser editadas após a aprovação? (Escolha duas.)`,
+ o:["Botões (Buttons)","Categoria (Category)","Cabeçalho (Header)","Nome (Name)"], c:[0,2],
+ e:`Depois da aprovação só os <b>componentes</b> (HEADER, BODY, FOOTER, BUTTONS) podem ser editados. <b>Nome</b> e idioma nunca mudam. A <b>categoria</b> só pode ser editada em modelos REJECTED ou PAUSED, não em APPROVED. Modelo aprovado: 1 edição a cada 24h e até 10 em 30 dias.`},
+
+{t:"T8", src:"Simulado", q:`Um cliente criou um modelo de mensagem e o excluiu por engano. Ao tentar recriar o mesmo modelo, recebe erros. Qual é o motivo?`,
+ o:["O mesmo nome de modelo não pode ser reutilizado por 30 dias","É preciso aguardar 7 dias antes de recriar um modelo","Após excluir um modelo, não é possível criar nenhum modelo novo no mesmo dia","O cabeçalho do modelo precisa ser atualizado"], c:[0],
+ e:`Ao excluir um modelo, o <b>nome fica bloqueado por 30 dias</b>. Solução prática: criar com outro nome (ex.: <code>seasonal_promotion_v2</code>). Excluir por nome apaga todas as versões de idioma.`},
+
+{t:"T8", src:"Simulado", q:`Uma solicitação para <code>/message_templates</code> criou um modelo com <code>"category": "UTILITY"</code> e <code>"allow_category_change": false</code>. A Meta o rejeitou porque o conteúdo não atendia aos requisitos de UTILITY. Como o parceiro pode conseguir um modelo UTILITY aprovado?`,
+ o:["Abrir um tíquete de suporte para escalar a rejeição","Alterar manualmente a categoria para UTILITY no Gerenciador do WhatsApp","Fazer outra solicitação com allow_category_change = true","Atualizar o modelo com o conteúdo adequado e a categoria desejada"], c:[3],
+ e:`O problema é o <b>conteúdo</b>. Modelos REJECTED podem ser editados (inclusive a categoria). Com <code>allow_category_change: true</code> a Meta reclassificaria o modelo (normalmente para MARKETING), então ele não seria aprovado como UTILITY.`},
+
+{t:"T8", src:"Simulado", q:`Um modelo foi criado pela API com <code>"category": "UTILITY"</code> e <code>"allow_category_change": true</code>. O corpo agradece o pedido, informa o número de confirmação e oferece um voucher de {{3}} de desconto na próxima compra. O botão de URL aponta para <code>/promotions/{{1}}</code>. O que acontece quando a chamada é executada?`,
+ o:["Aprovado como modelo MARKETING","Aprovado como modelo UTILITY","Rejeitado por falta de amostra (sample)","Rejeitado por incompatibilidade de categoria"], c:[0],
+ e:`Conteúdo misto (pedido + voucher promocional) é <b>MARKETING</b>. Com <code>allow_category_change: true</code> a Meta não rejeita: reclassifica e aprova na categoria correta. Rejeição por categoria só ocorreria com <code>false</code>.`},
+
+{t:"T4", src:"Simulado", q:`Em uma solicitação de Análise do App, o desenvolvedor incluiu no screencast uma imagem que mostra o resultado final do uso das permissões. A Meta negou. O que ele deve incluir no screencast para ser aprovado?`,
+ o:["Um documento descrevendo o uso das permissões","Um vídeo com uma visão geral das funcionalidades do app","Um conjunto de slides com imagens das etapas de uso das permissões","Um vídeo que mostre de forma interativa as permissões sendo usadas no app"], c:[3],
+ e:`O screencast deve ser um <b>vídeo</b> mostrando cada permissão em uso de ponta a ponta. Dicas do guia: interface em inglês, legendas e explicação dos botões. Imagens, slides e documentos não servem.`},
+
+{t:"T4", src:"Simulado", q:`A Análise do App de um parceiro foi rejeitada com a mensagem: "Se o seu screencast estiver impreciso, mas você conseguir testar cada permissão e recurso com o Usuário de Teste, grave um novo screencast preciso, faça o upload e verifique se as instruções de teste nos Detalhes de Verificação do App estão corretas." O que o parceiro deve fazer no novo envio?`,
+ o:["Reenviar em outro fuso horário para cair com outro avaliador","Gravar novamente o screencast mostrando o uso correto das permissões solicitadas","Criar um novo app vinculado à mesma conta comercial e pedir mais permissões","Adicionar narração explicando o que acontece nos bastidores"], c:[1],
+ e:`A própria mensagem indica a solução: <b>novo screencast correto</b> + conferir as instruções de teste. Narração não corrige um vídeo que não mostra o uso, e pedir mais permissões vai contra a recomendação de pedir só o necessário.`},
+
+{t:"T1", src:"Simulado", q:`Um banco quer automatizar a abertura de contas pelo WhatsApp e coletar nome, endereço, número do passaporte e faixa salarial. A equipe de segurança não aceita compartilhar esses dados sensíveis com a empresa parceira. Qual é a melhor solução?`,
+ o:["Enviar um link de cadastro no site do banco","Informar que não é possível, pois os webhooks da API de Nuvem vão para o endpoint do parceiro","Coletar os dados com WhatsApp Flows e configurar o canal de dados para o endpoint do banco","Fazer certificações ISO e SOC na plataforma do parceiro"], c:[2],
+ e:`Com <b>WhatsApp Flows</b> e um <b>data endpoint</b> no servidor do banco, os dados vão criptografados direto para o banco, e o usuário não sai do WhatsApp. O link tira o usuário do app, e certificações não impedem que o parceiro tenha acesso aos dados.`},
+
+{t:"T7", src:"Simulado", q:`O número de um cliente está configurado para alto throughput (1000 mensagens por segundo). Para uma campanha de fim de ano, o cliente espera uma taxa de resposta de 40%. Quantos webhooks por segundo o servidor do parceiro deve estar preparado para processar?`,
+ o:["3300","3400","400","4400"], c:[1],
+ e:`Regra: <b>3x o tráfego enviado</b> (status sent, delivered, read) <b>+ 1x o recebido</b>. 1000 × 3 = 3000; 1000 × 0,4 = 400; total = <b>3400</b>.`},
+
+{t:"T1", src:"Simulado", q:`Uma clínica quer divulgar no Facebook um novo jeito de agendar consultas direto no WhatsApp. Os dados (nome, telefone e horário) devem ser coletados de forma intuitiva por formulários que aparecem na conversa. Quais duas funcionalidades o parceiro deve integrar? (Escolha duas.)`,
+ o:["API de Análise de Conversas","WhatsApp Flows","Anúncios de clique para o WhatsApp","API de Conversões"], c:[1,2],
+ e:`<b>CTWA</b> gera a divulgação no Facebook e leva o usuário à conversa. <b>Flows</b> cria os formulários de agendamento. A API de Análise de Conversas só fornece métricas, e a API de Conversões serve para mensurar resultados depois.`},
+
+{t:"T3", src:"Simulado", q:`Após concluir o cadastro incorporado, quais duas ações uma empresa <b>não verificada</b> pode realizar? (Escolha duas.)`,
+ o:["Registrar até 20 números de telefone na conta do WhatsApp Business","Responder a um número ilimitado de conversas iniciadas pelo cliente (janelas de 24h)","Enviar apenas modelos pré-aprovados para 1000 clientes únicos em 24h","Enviar conversas iniciadas pela empresa para 250 clientes únicos em 24h"], c:[1,3],
+ e:`Empresa não verificada: conversas iniciadas pelo cliente <b>sem limite</b> e <b>250</b> clientes únicos em conversas iniciadas pela empresa em 24h. O limite começa em <b>2 números</b> (pode chegar a 20).`},
+
+{t:"T4", src:"Simulado", q:`Um parceiro está criando um app no painel de desenvolvedores da Meta para que e-commerces enviem atualizações de rastreio pelo WhatsApp. Qual tipo de app ele deve selecionar?`,
+ o:["Mobile, porque as mensagens vão para dispositivos iOS e Android","Consumer, porque as mensagens serão enviadas aos usuários finais","Business, porque cria e gerencia ativos comerciais","Gaming, porque apps móveis entram na categoria de jogos"], c:[2],
+ e:`O tipo <b>Business</b> é o que dá acesso à Plataforma do WhatsApp Business (guia p. 17). Consumer não libera o produto WhatsApp.`},
+
+{t:"T5", src:"Simulado", q:`Ao migrar um número de telefone de uma conta do WhatsApp Business para outra, como a empresa recebe o código OTP?`,
+ o:["Por e-mail","Por SMS ou chamada de voz para o número","Por um app autenticador","Pelo código de verificação em duas etapas na página de configurações do número no Gerenciador do WhatsApp"], c:[1],
+ e:`O código é pedido via <code>/request_code</code> com SMS ou VOICE e chega <b>no próprio número</b>. A verificação em duas etapas precisa ser <b>desativada</b> antes da migração, e o PIN dela não é o OTP.`},
+
+{t:"T11", src:"Simulado", q:`Um cliente recebeu a resposta abaixo de uma chamada à API. Qual é a solução?
+<pre>{ "error": { "message": "401 - Access token has expired",
+  "type": "OAuthException", "code": 190,
+  "details": "Your access token has expired." } }</pre>`,
+ o:["Passar por um escalonamento de token de acesso","Alterar o nível do token de acesso","Estender a validade do token de acesso","Gerar um novo token de acesso"], c:[3],
+ e:`O token <b>já expirou</b>: não dá para estender, só <b>gerar um novo</b>. Em produção, prefira o token de usuário do sistema (pode não expirar).`},
+
+{t:"T5", src:"Simulado", q:`Um cliente quer migrar números de telefone entre contas do WhatsApp Business. Quais dois requisitos ele precisa cumprir? (Escolha duas.)`,
+ o:["A conta Meta Business deve estar verificada","O número deve ter enviado pelo menos 250 mensagens","O número deve estar com a verificação em duas etapas desativada","O número deve ser registrado novamente no WABA"], c:[0,2],
+ e:`Pré-requisitos: <b>empresa verificada</b> e <b>2FA desativada</b>. O registro (<code>/register</code>) é um passo <i>depois</i> da migração, não um requisito. O requisito de 250 mensagens não existe.`},
+
+{t:"T9", src:"Simulado", q:`Uma cafeteria vende só latte quente e gelado, com 3 opções de leite: integral, desnatado e de aveia. Ela quer que o Catálogo do WhatsApp mostre todas as combinações. Como o parceiro deve configurar?`,
+ o:["1 item (latte) com 2 conjuntos de variantes","3 itens (um por leite), cada um com 1 opção quente ou gelado","2 itens (quente e gelado), cada um com 1 opção de leite","6 itens, um para cada variação"], c:[3],
+ e:`O catálogo do WhatsApp <b>não exibe variantes</b>, então é preciso um item por combinação: 2 × 3 = <b>6 itens</b>.`},
+
+{t:"T7", src:"Simulado", q:`Na integração com a Plataforma do WhatsApp Business, quais duas são práticas recomendadas para o servidor de webhook? (Escolha duas.)`,
+ o:["Sempre enviar 200 OK e executar o processamento de forma assíncrona","Garantir que o processamento termine antes de enviar o 200 OK","Registrar todos os webhooks recebidos para auditoria","Começar o desenvolvimento só após a aprovação da Análise do App"], c:[0,2],
+ e:`Responder <b>200 OK na hora</b> e processar depois (fila) evita timeouts, retries e duplicação. <b>Logar</b> os webhooks permite auditoria e reprocessamento.`},
+
+{t:"T1", src:"Simulado", q:`Um banco quer enviar notificações transacionais pelo WhatsApp e exige que os dados fiquem armazenados no país de origem (residência de dados). O que o parceiro pode implementar?`,
+ o:["Armazenamento local (Local Storage) da API de Nuvem","Canal de dados criptografado do WhatsApp Flows","Controlador de dados do WhatsApp","Upload de mídia para o servidor da Meta"], c:[0],
+ e:`O <b>Local Storage</b> mantém os dados das mensagens <b>em repouso</b> no país escolhido (configurado no registro do número). Flows resolve a questão de "não compartilhar com o parceiro", não a de residência.`},
+
+{t:"T6", src:"Simulado", q:`Um usuário clicou em um anúncio de clique para o WhatsApp no Instagram e foi direcionado ao número do cliente. Quando a conversa começa, o cliente percebe que o <code>ctwa_clid</code> não veio no primeiro webhook e não consegue direcionar o usuário ao fluxo correto. Quais dois motivos explicam melhor isso? (Escolha duas.)`,
+ o:["O tráfego do usuário veio do Instagram na web","O WhatsApp Web foi usado para conversar","A mensagem foi enviada depois que o conteúdo do anúncio foi removido","O anúncio estava mal configurado"], c:[0,2],
+ e:`<b>Gabarito oficial:</b> o <code>ctwa_clid</code> não é gerado quando o clique vem do <b>Instagram web</b> (desktop/navegador) e não vem quando o usuário <b>remove o cartão do anúncio</b> antes de enviar a mensagem. O anúncio está funcionando, já que o redirecionamento deu certo.`},
+
+{t:"T6", src:"Simulado", q:`Quais são as duas ações obrigatórias para uma empresa criar anúncios de clique para o WhatsApp? (Escolha duas.)`,
+ o:["Ter uma Página comercial vinculada a um número do WhatsApp Business","Integrar com a API de Conversões para enviar sinais","Preparar os criativos do anúncio","Obter o consentimento do usuário para ser segmentado"], c:[0,2],
+ e:`Obrigatório: <b>Página vinculada ao número</b> + <b>criativos</b>. A API de Conversões é recomendada, mas não obrigatória. Não existe opt-in específico para segmentação de CTWA.`},
+
+{t:"T7", src:"Simulado", q:`Qual payload é um formato válido para receber mensagens no servidor de webhook quando uma mensagem é enviada para um número da API de Nuvem?`,
+ o:[`JSON: <code>{"object": "whatsapp_business_account", "entry": [{"id": "&lt;WABA_ID&gt;", "changes": [{"value": {"messaging_product": "whatsapp", "metadata": {..}, "contacts": [..], "messages": [..]}, "field": "messages"}]}]}</code>`,
+     `XML: <code>&lt;whatsapp_business_account&gt;&lt;entry&gt;&lt;id&gt;..&lt;/id&gt;&lt;changes&gt;..&lt;/changes&gt;&lt;/entry&gt;&lt;/whatsapp_business_account&gt;</code>`,
+     `CSV: <code>"object","entry","id","changes","value","messaging_product",...</code>`,
+     `Texto simples: <code>"sample message" received from &lt;Phone Number&gt;</code>`], c:[0],
+ e:`Webhooks da API de Nuvem são sempre <b>POST com JSON</b>. <code>object</code> = <code>whatsapp_business_account</code>, <code>entry[].id</code> = WABA ID, mensagens em <code>messages</code> e status em <code>statuses</code>.`},
+
+{t:"T7", src:"Simulado", q:`Quais duas medidas de segurança são recomendadas para proteger um servidor de webhook? (Escolha duas.)`,
+ o:["Validar a assinatura da requisição usando o App Secret","Obter periodicamente os endereços IP dos servidores da Meta e atualizar o firewall","Validar o ID da conta do WhatsApp Business dentro do payload","Verificar se o timestamp foi enviado em até 10 segundos"], c:[0,1],
+ e:`Valide o header <code>X-Hub-Signature-256</code> (HMAC-SHA256 com o <b>App Secret</b>) e mantenha uma <b>allowlist de IPs</b> da Meta atualizada. O WABA ID serve para roteamento, não é segurança. Webhooks podem atrasar e ter retries, então uma janela de 10 s rejeitaria eventos legítimos.`},
+
+{t:"T7", src:"Simulado", q:`Um parceiro configurou o servidor de webhook e assinou, na WABA do cliente, os campos <i>messages</i> e <i>message_template_status_update</i>. Quais dois tipos de notificação o servidor recebe? (Escolha duas.)`,
+ o:["Quando a empresa recebe mensagens","Quando um usuário apaga uma mensagem","Quando o status de um modelo muda para aprovado","Quando a classificação de qualidade de um modelo muda"], c:[0,2],
+ e:`<code>messages</code>: mensagens recebidas + status de entrega. <code>message_template_status_update</code>: aprovado, rejeitado, desativado etc. A mudança de qualidade vem por <code>message_template_quality_update</code>, que não foi assinado.`},
+
+{t:"T5", src:"Simulado", q:`Como o WhatsApp verifica um número de telefone durante o cadastro incorporado?`,
+ o:["Lendo um QR code","Enviando um SMS ou chamada de voz com código de verificação","Enviando um link de verificação por e-mail","Conectando a um serviço de verificação de terceiros"], c:[1],
+ e:`A posse do número é confirmada com <b>código por SMS ou voz</b>, digitado no próprio fluxo. QR code é usado no WhatsApp Web e no Coexistence.`},
+
+{t:"T5", src:"Simulado", q:`Um cliente concluiu o fluxo de cadastro incorporado e o provedor de soluções recebeu o payload de resposta. Qual parâmetro está presente no corpo da resposta?`,
+ o:["URL","Code","Business ID","Access Token"], c:[1],
+ e:`O <code>authResponse</code> traz a propriedade <b>code</b>, que deve ser trocada no servidor por um token de usuário do sistema de integração comercial via <code>GET /oauth/access_token</code> (com client_id, client_secret e code). O token não vem direto na resposta.`},
+
+{t:"T2", src:"Simulado", q:`Um cliente quer fazer testes A/B com seus fluxos de mensagens para entender como oferecer uma experiência melhor. Qual é um requisito de implementação para o teste dar certo?`,
+ o:["Linha de crédito pré-aprovada maior em várias moedas","Página do Instagram vinculada com presença consolidada","Pelo menos 5 números de telefone aprovados","Métricas de taxa de leitura e tempos de resposta"], c:[3],
+ e:`Sem <b>métricas</b> não há como comparar as variantes. Use webhooks de status, a análise de modelos e a análise de conversas.`},
+
+{t:"T11", src:"Simulado", q:`Uma empresa envia atualizações de pedido e dispara 5 mensagens seguidas pela API em pouquíssimo tempo. Como garantir que sejam entregues na ordem?`,
+ o:["A API garante a entrega na mesma ordem das chamadas","Usar o parâmetro sequence na requisição da API de envio","Confirmar o recebimento do status delivered no webhook e então enviar a próxima","Usar uma fila no servidor e enviar com um pequeno atraso"], c:[2],
+ e:`A API <b>não garante a ordem</b>. O único jeito confiável é <b>aguardar o webhook delivered</b> antes da próxima mensagem. Uma fila com atraso ajuda, mas não garante. O parâmetro sequence não existe.`},
+
+{t:"T9", src:"Simulado", q:`Um cliente enviou um modelo de autenticação com Time-to-Live (TTL) de 2 minutos no momento T. O usuário estava sem internet e voltou a ficar online em T+3 minutos. Quais duas afirmações descrevem o resultado? (Escolha duas.)`,
+ o:["Um webhook com código de erro 131026 será recebido","A mensagem é descartada sem webhook de falha","Um webhook de mensagem enviada (sent) é recebido","Um webhook de mensagem entregue (delivered) é recebido"], c:[1,2],
+ e:`<b>Gabarito oficial:</b> o <b>sent</b> chega em T. Ao fim do TTL, a mensagem é <b>descartada sem webhook de falha</b>, e cabe à empresa criar um mecanismo de fallback (ex.: reenviar por SMS). Como o usuário voltou depois do TTL, não há delivered.`},
+
+{t:"T8", src:"Simulado", q:`Um e-commerce quer usar o WhatsApp para uma promoção relâmpago de 1 hora com cupom para os usuários atuais resgatarem no app. Quais duas boas práticas o parceiro deve seguir? (Escolha duas.)`,
+ o:["Usar um modelo de oferta por tempo limitado (LTO)","Obter antes o opt-in para marketing no WhatsApp","Usar um modelo de utilidade para reduzir o custo","Definir o TTL do modelo como 1 hora"], c:[0,1],
+ e:`<b>Opt-in</b> é exigido para mensagens de marketing. O modelo de <b>oferta por tempo limitado</b> mostra contagem regressiva e botão de copiar cupom. Cupom é marketing, então usar modelo de utilidade seria reclassificado ou rejeitado.`},
+
+{t:"T10", src:"Simulado", q:`Uma empresa assinou o webhook <i>message_template_status_update</i> e recebe a notificação de que o status de um modelo mudou para <b>Flagged</b> (sinalizado). O que ela deve fazer?`,
+ o:["Ignorar a notificação e continuar usando o modelo normalmente","Analisar o motivo informado e ajustar o modelo","Escalar para o suporte da Meta para mudar o status","Parar de usar o modelo e aguardar instruções do WhatsApp"], c:[1],
+ e:`Sinalizado é um <b>alerta de qualidade</b>. Se a qualidade não melhorar, o modelo pode ser pausado/desativado, então é preciso <b>revisar e ajustar</b> conteúdo, público e frequência.`},
+
+{t:"T12", src:"Simulado", q:`Uma pequena empresa de e-commerce tem problemas na integração com o WhatsApp e quer suporte da Meta. Ela não é provedora de soluções nem parceira gerenciada. Quais são as duas formas mais adequadas de obter suporte? (Escolha duas.)`,
+ o:["Fórum da Comunidade de Desenvolvedores Meta","Suporte Direto da Meta (Meta Direct Support)","Suporte ao desenvolvedor da Meta","Enviar e-mail ou ligar para a Meta"], c:[0,2],
+ e:`<b>Gabarito oficial e guia p. 77:</b> desenvolvedor <b>não corporativo</b> usa o <b>Suporte ao desenvolvedor</b> e a <b>Comunidade de desenvolvedores</b>. O <b>Suporte Direto</b> é para desenvolvedores corporativos (parceiros de soluções ou gerenciados).`},
+
+// ===================== GUIA DE ESTUDO (17) =====================
+{t:"T1", src:"Guia", q:`Um empresário recebe grande volume de consultas, mas também quer atender pessoalmente solicitações menos comuns. O que você recomenda?`,
+ o:["Combinar suporte com agente humano e chatbot","Oferecer somente suporte com agente","Oferecer somente chatbot automatizado"], c:[0],
+ e:`O chatbot complementa os agentes humanos 24 horas por dia. A combinação é a recomendação do guia (p. 6). Lembre também que automações devem oferecer um caminho claro para um atendente humano.`},
+
+{t:"T3", src:"Guia", q:`Você trabalha em uma organização que já usa o Meta Business Suite, mas não tem acesso. O que deve fazer?`,
+ o:["Pedir a alguém com acesso de admin que convide você","Criar uma conta adicional no Meta Business Suite","Pedir a alguém com acesso de admin que passe a senha"], c:[0],
+ e:`O Business Suite só precisa ser configurado uma vez. Peça a um <b>admin</b> que convide você. Nunca compartilhe senhas.`},
+
+{t:"T3", src:"Guia", q:`Um cliente é responsável pelas próprias campanhas e pelo faturamento da conta. No Meta Business Suite, como você deve obter acesso aos ativos dele?`,
+ o:["Adicionando a conta de anúncios dele","Solicitando acesso à conta de anúncios dele","Criando uma nova conta de anúncios para ele"], c:[1],
+ e:`Se o cliente é dono das campanhas e do faturamento, você <b>solicita acesso</b> à conta de anúncios dele. "Adicionar" serve para contas que pertencem a você.`},
+
+{t:"T4", src:"Guia", q:`Ao configurar um app, qual é a ordem correta das etapas?`,
+ o:["Criar conta de desenvolvedor → adicionar apps ao portfólio empresarial → configurar o app","Adicionar apps ao portfólio → criar conta de desenvolvedor → configurar o app","Criar conta de desenvolvedor → configurar o app → adicionar o app ao portfólio empresarial"], c:[2],
+ e:`Ordem do guia (p. 17): <b>conta de desenvolvedor → criar/configurar o app (tipo Business) → adicionar ao portfólio empresarial</b>.`},
+
+{t:"T5", src:"Guia", q:`Qual é o principal benefício de migrar um número de telefone durante o cadastro incorporado, em comparação com a migração programática?`,
+ o:["Permite usar chamadas de API personalizadas","Só pode ser iniciada pelo parceiro, não pelo cliente","Envolve a geração manual de todos os ativos","Concede automaticamente a propriedade de todos os ativos necessários"], c:[3],
+ e:`A migração no cadastro incorporado é a preferida: o <b>próprio cliente</b> pode iniciá-la, ela <b>concede automaticamente a propriedade dos ativos</b>, dá acesso do app a eles e exige menos chamadas de API (guia p. 20).`},
+
+{t:"T7", src:"Guia", q:`Qual é a principal função dos webhooks na Plataforma do WhatsApp Business?`,
+ o:["Responder automaticamente às mensagens recebidas","Enviar notificações HTTP quando ocorrem eventos específicos","Criptografar as mensagens enviadas","Armazenar mensagens para análise de dados"], c:[1],
+ e:`Webhook é um <b>callback HTTP</b> acionado por eventos: envia notificações de mensagens e atualizações de conta para o URL configurado.`},
+
+{t:"T7", src:"Guia", q:`Quais eventos de webhook estão disponíveis na Plataforma do WhatsApp Business? (Escolha duas.)`,
+ o:["Apenas webhooks de status de mensagens recebidas","Apenas webhooks de status de mensagens enviadas (enviadas, entregues e lidas)","Webhooks de status de mensagens recebidas e enviadas","Webhooks de atualização de conta"], c:[2,3],
+ e:`Há webhooks de <b>mensagens recebidas e enviadas</b> (campo <code>messages</code>) e de <b>atualização de conta</b> (<code>account_update</code>), além de outros como qualidade e status de modelos.`},
+
+{t:"T3", src:"Guia", q:`Você é um parceiro que se cadastrou pelo fluxo de cadastro incorporado e quer configurar os pagamentos da conta do WhatsApp Business do seu cliente. O que você precisa fazer primeiro?`,
+ o:["Recuperar o ID da linha de crédito da sua empresa","Vincular sua linha de crédito à WABA do cliente","Verificar se a linha de crédito foi compartilhada","Cancelar o registro de compartilhamento de crédito"], c:[0],
+ e:`Primeiro passo: <code>GET /{business-id}/extendedcredits</code> para obter o <b>ID da linha de crédito</b>. Depois: vincular com <code>whatsapp_credit_sharing_and_attach</code> e verificar o compartilhamento.`},
+
+{t:"T4", src:"Guia", q:`Qual é a finalidade da permissão <code>whatsapp_business_management</code>?`,
+ o:["Configurar a opção de login de sessão do script de cadastro incorporado","Assinar os webhooks necessários no nível do app","Realizar as ações relacionadas à conta do WhatsApp Business"], c:[2],
+ e:`É obrigatória para <b>qualquer ação relacionada à WABA</b>: criar e gerenciar modelos, recuperar informações da conta etc. <code>whatsapp_business_messaging</code> é usada para enviar mensagens.`},
+
+{t:"T4", src:"Guia", q:`Quando o seu app está pronto para ser enviado para a Análise do App?`,
+ o:["Assim que você começa a desenvolver o app","Depois de solicitar apenas as permissões necessárias","Quando já tem imagens da interface do app","Antes de fazer a verificação da empresa"], c:[1],
+ e:`Peça <b>só as permissões necessárias</b>, envie apenas quando o app estiver pronto, use um <b>screencast</b> (não imagens) e conclua a <b>verificação da empresa</b>, que é requisito para a aprovação.`},
+
+{t:"T10", src:"Guia", q:`Qual é o principal fator para determinar a qualidade de um modelo na Plataforma do WhatsApp Business?`,
+ o:["Taxas de leitura","Métricas tradicionais, como bloqueios e denúncias","Conteúdo da mensagem","Frequência do webhook"], c:[0],
+ e:`As <b>taxas de leitura</b> são um fator importante, além de bloqueios e denúncias. Campanhas de marketing com baixa leitura podem ser pausadas temporariamente (guia p. 65).`},
+
+{t:"T9", src:"Guia", q:`Uma empresa já enviou uma mensagem ao cliente nas últimas 24 horas (a janela de atendimento está aberta). Que tipo de mensagem ela pode enviar?`,
+ o:["Apenas mensagens personalizadas","Apenas mensagens de modelo","Mensagens personalizadas e mensagens de modelo","Nenhuma mensagem pode ser enviada"], c:[2],
+ e:`Com a janela de 24h aberta, a empresa pode enviar mensagens de <b>formato livre e de modelo</b>. Fora da janela, apenas modelos.`},
+
+{t:"T8", src:"Guia", q:`Qual é a principal finalidade dos modelos de mensagem no WhatsApp?`,
+ o:["Enviar mensagens personalizadas a qualquer cliente a qualquer momento","Iniciar conversas com clientes novos ou que não enviaram mensagens nas últimas 24 horas","Responder ao cliente dentro de uma janela de cinco minutos","Substituir os agentes de atendimento"], c:[1],
+ e:`Modelos servem para <b>iniciar conversas</b> fora da janela de 24h. Podem ser enviados a qualquer momento para clientes que deram <b>opt-in</b>.`},
+
+{t:"T10", src:"Guia", q:`Qual é a finalidade da regularidade (pacing) dos modelos?`,
+ o:["Dar tempo aos clientes para fornecer feedback inicial sobre os modelos","Aprovar ou rejeitar modelos automaticamente com base no conteúdo","Limitar o número de mensagens de um modelo específico","Aumentar a velocidade de entrega de um modelo específico"], c:[0],
+ e:`As mensagens são enviadas até um limite e as demais ficam retidas para colher <b>feedback inicial</b>. Sinal positivo: o envio segue para todo o público. Sinal negativo: o envio é interrompido para você ajustar conteúdo e público.`},
+
+{t:"T11", src:"Guia", q:`Qual é a forma recomendada de tratar erros na API de Nuvem?`,
+ o:["Construir a lógica com base nas propriedades code e details do payload","Depender dos títulos de erro","Monitorar apenas a resposta da Graph API","Ignorar os códigos e focar nas mensagens de erro"], c:[0],
+ e:`Use <b>code</b> e <b>details</b>. Os títulos fazem parte de <code>message</code> e serão descontinuados. Também não se baseie em subcódigos ou status HTTP.`},
+
+{t:"T11", src:"Guia", q:`Qual é o limite inicial de números de telefone comerciais registrados em um portfólio empresarial?`,
+ o:["5","10","2","20"], c:[2],
+ e:`Começa com <b>2 números</b> e pode chegar a <b>20</b> (com verificação da empresa ou 1.000+ conversas iniciadas pela empresa em 30 dias com modelos de alta qualidade). O aumento é avisado pelo webhook <code>business_capability_update</code>.`},
+
+{t:"T3", src:"Guia", q:`Qual destes é requisito para uma empresa ser elegível à verificação da empresa?`,
+ o:["Conta na Plataforma do WhatsApp Business","Página do Facebook","Site da empresa","Endereço físico"], c:[3],
+ e:`Ter um <b>endereço físico</b> é requisito. A decisão leva de <b>10 minutos a 14 dias úteis</b>, e qualquer alteração nas informações exige refazer a verificação.`},
+
+// ===================== NOVAS (13) baseadas no guia =====================
+{t:"T2", src:"Nova", q:`Um cliente pergunta sobre custos. Ele vai (1) responder clientes que iniciaram a conversa e (2) enviar uma confirmação de pedido (modelo de utilidade) dentro da janela de atendimento de 24h aberta pelo cliente. Segundo as regras de preço atuais, o que é cobrado?`,
+ o:["As duas mensagens são cobradas","Só a confirmação de pedido (utilidade) é cobrada","Nenhuma das duas é cobrada","Só as respostas de atendimento são cobradas"], c:[2],
+ e:`Conversas de serviço são gratuitas desde nov/2024, e <b>modelos de utilidade enviados dentro da janela de 24h também são gratuitos</b>. Desde abr/2025 a cobrança é <b>por mensagem de modelo</b>, não mais por conversa (guia p. 43).`},
+
+{t:"T2", src:"Nova", q:`Um cliente tem 3 números de telefone no mesmo portfólio empresarial e pergunta se cada número tem seu próprio limite de mensagens. Qual é a resposta correta?`,
+ o:["Sim, cada número tem um limite independente","O limite é da empresa (portfólio) e compartilhado entre todos os números","O limite vale apenas para o primeiro número registrado","Não há limite quando a empresa tem mais de um número"], c:[1],
+ e:`Os limites de mensagens agora se aplicam <b>no nível da empresa</b> e são compartilhados entre os números. Os upgrades dependem do desempenho e da qualidade gerais, não de cada número (guia p. 44).`},
+
+{t:"T6", src:"Nova", q:`Onde os anúncios de clique para o WhatsApp podem ser veiculados?`,
+ o:["Apenas no Feed do Facebook","No Facebook e no Instagram, incluindo Feed, Marketplace e Stories","Apenas no Instagram Stories","Somente dentro do próprio WhatsApp"], c:[1],
+ e:`CTWA pode ser posicionado no <b>Facebook e no Instagram</b>, incluindo <b>Feed, Facebook Marketplace e Stories</b> (guia p. 41).`},
+
+{t:"T6", src:"Nova", q:`Um cliente quer otimizar campanhas de CTWA enviando eventos de mensagens (ex.: compra concluída) para a API de Conversões. O que o parceiro deve fazer com o <code>ctwa_clid</code> recebido no webhook?`,
+ o:["Descartá-lo, pois serve só para depuração","Armazená-lo para usar depois, quando o evento for enviado à API de Conversões","Enviá-lo de volta ao usuário na primeira resposta","Usá-lo como token de acesso para a API de Conversões"], c:[1],
+ e:`O <code>ctwa_clid</code> vem no objeto <b>referral</b> e deve ser <b>armazenado</b> para ser enviado com o evento à API de Conversões, atribuindo a conversão ao anúncio (guia p. 38).`},
+
+{t:"T6", src:"Nova", q:`Um parceiro vai implementar a API de Conversões como integração de plataforma para eventos de mensagens do WhatsApp. Quais duas permissões fazem parte dos requisitos? (Escolha duas.)`,
+ o:["page_events","whatsapp_business_messaging","user_friends","instagram_basic_display"], c:[0,1],
+ e:`A integração de plataforma exige acesso avançado a <code>ads_read</code>, <code>ads_management</code>, <code>pages_messaging</code>, <b>whatsapp_business_messaging</b>, <code>pages_show_list</code> e <code>instagram_manage_messages</code>, além de <b>page_events</b> para eventos do WhatsApp/Messenger (guia p. 38).`},
+
+{t:"T12", src:"Nova", q:`Ao abrir um chamado sobre um erro de permissão, o suporte precisa entender o token de acesso do app. Qual é a forma correta de compartilhar essa informação?`,
+ o:["Enviar o token de acesso completo no chamado","Enviar a resposta da API de depuração de token (debug_token)","Enviar o App Secret para o suporte gerar um novo token","Compartilhar a senha do usuário admin"], c:[1],
+ e:`O token tem informações sensíveis e não deve ser compartilhado. Envie a <b>resposta do depurador de token</b>, que mostra para quem foi emitido, validade, expiração e permissões (guia p. 72).`},
+
+{t:"T12", src:"Nova", q:`Um parceiro de soluções (desenvolvedor corporativo) precisa de ajuda com um problema que não conseguiu resolver com a documentação. Qual canal ele deve usar e qual o prazo esperado de resposta inicial?`,
+ o:["Fórum da comunidade, com resposta em até 1 hora","Suporte Direto, com resposta inicial em até 24h em dias úteis","Relatório de bug, com resposta em até 7 dias","E-mail para a Meta, com resposta imediata"], c:[1],
+ e:`Desenvolvedores corporativos (parceiros de soluções ou gerenciados) abrem tíquete no <b>Suporte Direto</b>, que procura responder em até <b>24h em dias úteis</b>. A gravidade (Crítico, Urgente, Padrão, Mitigado) é definida pelo tipo de problema e pelas informações enviadas.`},
+
+{t:"T9", src:"Nova", q:`Um modelo foi criado com 4 botões. Como eles aparecem na mensagem entregue ao cliente?`,
+ o:["Os 4 botões aparecem empilhados","Apenas 2 aparecem; os demais ficam em “Ver todas as opções”","Apenas o primeiro botão aparece","A mensagem é rejeitada por ter mais de 3 botões"], c:[1],
+ e:`Com mais de 3 botões, <b>só 2 aparecem</b> e o resto fica em <b>"Ver todas as opções"</b>. Limites: até 10 botões no total, até 10 de resposta rápida, até 2 de URL, 1 de telefone, 1 de copiar código e 1 de fluxo.`},
+
+{t:"T9", src:"Nova", q:`Ao montar um modelo de mensagem, qual componente é <b>obrigatório</b>?`,
+ o:["Cabeçalho (header)","Corpo (body)","Rodapé (footer)","Botões (buttons)"], c:[1],
+ e:`O <b>corpo</b> é obrigatório, só de texto e único. Cabeçalho (texto, mídia ou localização, mídia via API de upload retomável), rodapé e botões são opcionais.`},
+
+{t:"T10", src:"Nova", q:`Um modelo vem recebendo feedback negativo recorrente. Segundo o guia, quantas vezes ele precisa ser pausado para chegar ao status de desativado?`,
+ o:["1 vez","2 vezes","3 vezes","5 vezes"], c:[2],
+ e:`Um modelo precisa ser <b>pausado três vezes</b> para ser <b>desativado</b>. Pausado não pode ser enviado; "Ativo, qualidade baixa" ainda pode, mas corre risco (guia p. 52).`},
+
+{t:"T11", src:"Nova", q:`Ao enviar um modelo, a API retorna o erro <b>132000</b> (Template parameter count mismatch). Qual é a correção?`,
+ o:["Pedir uma nova aprovação do modelo","Garantir que a requisição inclua todos os valores dos parâmetros variáveis definidos no modelo","Trocar o idioma do modelo","Gerar um novo token de acesso"], c:[1],
+ e:`132000 = o número de parâmetros enviados <b>não bate</b> com as variáveis do modelo. Já o <b>132001</b> (Template does not exist) indica nome/idioma incorretos ou modelo não aprovado (guia p. 70).`},
+
+{t:"T11", src:"Nova", q:`Uma empresa tenta configurar a forma de pagamento da conta comercial com um token de usuário do sistema e recebe erro de permissão. O que provavelmente está faltando?`,
+ o:["A função de editor financeiro para o usuário do sistema","A permissão pages_show_list","A verificação em duas etapas ativada no número","Um certificado TLS no servidor de webhook"], c:[0],
+ e:`O token do usuário do sistema que gerencia faturamento precisa ter a <b>função de editor financeiro</b> (guia p. 71). O analista financeiro só visualiza.`},
+
+{t:"T3", src:"Nova", q:`No Meta Business Suite, qual é a recomendação de uso para o <b>usuário do sistema admin</b>?`,
+ o:["Usá-lo para todas as integrações do dia a dia","Restringi-lo à criação de outros usuários do sistema e evitar conceder a ele acesso aos ativos","Compartilhá-lo com as agências parceiras","Usá-lo apenas para gerar tokens que nunca expiram"], c:[1],
+ e:`Por ter acesso amplo, o usuário do sistema admin deve ser usado <b>só para criar outros usuários do sistema</b>, sem acesso aos ativos. Para operar os ativos, use um usuário do sistema comum (guia p. 12).`}
+];
+
+</script>
+<script>
+(() => {
+  const PASS = 70, KEY = "simulado-wa-tech-v1", HKEY = "simulado-wa-tech-hist";
+  const hist = {
+    get(){ try { return JSON.parse(localStorage.getItem(HKEY)) || []; } catch(e){ return []; } },
+    set(v){ try { localStorage.setItem(HKEY, JSON.stringify(v)); } catch(e){} }
+  };
+  const qid = qi => "Q" + String(qi+1).padStart(2,"0");
+  const plain = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g," ").trim(); };
+  const $ = id => document.getElementById(id);
+  const letters = "ABCDEFGH";
+  let S = null, tick = null;
+
+  const store = {
+    get(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } },
+    set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} },
+    del(){ try { localStorage.removeItem(KEY); } catch(e){} }
+  };
+  const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const fmt = s => { s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0"); };
+  const show = id => ["start","exam","result"].forEach(s => $(s).classList.toggle("hidden", s!==id));
+
+  function newExam(ids){
+    const sq = $("optShuffleQ").checked, so = $("optShuffleO").checked;
+    let list = ids || QUESTIONS.map((_,i)=>i);
+    if (sq) list = shuffle(list);
+    S = {
+      order: list,
+      optOrder: list.map(i => so ? shuffle(QUESTIONS[i].o.map((_,k)=>k)) : QUESTIONS[i].o.map((_,k)=>k)),
+      ans: list.map(()=>[]), flags: list.map(()=>false),
+      cur: 0, start: Date.now(), limit: +$("optTime").value*60, done:false, end:null,
+      id: Date.now().toString(36), partial: !!ids
+    };
+    store.set(S); openExam();
+  }
+
+  function openExam(){
+    show("exam"); $("topbar").classList.remove("hidden");
+    buildGrid(); render(); startTimer();
+  }
+
+  function startTimer(){
+    clearInterval(tick);
+    const upd = () => {
+      const el = (Date.now()-S.start)/1000;
+      if (S.limit){
+        const left = S.limit - el;
+        $("timer").textContent = "⏱ " + fmt(left);
+        $("timer").style.color = left < 300 ? "var(--bad)" : "";
+        if (left <= 0){ finish(); }
+      } else $("timer").textContent = "⏱ " + fmt(el);
+    };
+    upd(); tick = setInterval(upd, 1000);
+  }
+
+  function render(){
+    const n = S.order.length, qi = S.order[S.cur], Q = QUESTIONS[qi], need = Q.c.length;
+    $("qnum").textContent = `Questão ${S.cur+1} de ${n}`;
+    $("qhint").textContent = need === 2 ? "Escolha duas" : `Escolha ${need}`;
+    $("qhint").classList.toggle("hidden", need === 1);
+    $("qtext").innerHTML = Q.q;
+    const box = $("choices"); box.innerHTML = "";
+    S.optOrder[S.cur].forEach((oi, pos) => {
+      const b = document.createElement("button");
+      const sel = S.ans[S.cur].includes(oi);
+      b.className = "choice " + (need>1?"multi":"radio") + (sel?" sel":"");
+      b.innerHTML = `<span class="mk">${sel?"✓":""}</span><span class="lt">${letters[pos]}</span><span>${Q.o[oi]}</span>`;
+      b.onclick = () => pick(oi, need);
+      box.appendChild(b);
+    });
+    $("btnPrev").disabled = S.cur === 0;
+    $("btnNext").textContent = S.cur === n-1 ? "Revisar e entregar" : "Próxima →";
+    $("btnFlag").classList.toggle("on", S.flags[S.cur]);
+    $("btnFlag").textContent = S.flags[S.cur] ? "⚑ Marcada para revisar" : "⚑ Marcar para revisar";
+    const answered = S.ans.filter(a => a.length).length;
+    $("answeredPill").textContent = `${answered}/${n} respondidas`;
+    $("prog").style.width = (answered/n*100)+"%";
+    updateGrid();
+  }
+
+  function pick(oi, need){
+    let a = S.ans[S.cur];
+    if (need === 1) a = [oi];
+    else if (a.includes(oi)) a = a.filter(x => x!==oi);
+    else { a = a.concat(oi); if (a.length > need) a.shift(); }
+    S.ans[S.cur] = a; store.set(S); render();
+  }
+
+  function buildGrid(){
+    const g = $("grid"); g.innerHTML = "";
+    S.order.forEach((_,i) => {
+      const b = document.createElement("button"); b.textContent = i+1;
+      b.onclick = () => { S.cur = i; store.set(S); render(); window.scrollTo({top:0}); };
+      g.appendChild(b);
+    });
+  }
+  function updateGrid(){
+    [...$("grid").children].forEach((b,i) => {
+      b.className = (S.ans[i].length?"ans ":"") + (S.flags[i]?"flg ":"") + (i===S.cur?"cur":"");
+    });
+  }
+
+  function askFinish(){
+    const blank = S.ans.filter(a=>!a.length).length, fl = S.flags.filter(Boolean).length;
+    let t = blank ? `Você deixou <b>${blank}</b> questão(ões) em branco. ` : "Todas as questões foram respondidas. ";
+    if (fl) t += `Há <b>${fl}</b> questão(ões) marcada(s) para revisar.`;
+    $("modalText").innerHTML = t; $("modal").classList.add("show");
+  }
+
+  const isRight = i => { const Q = QUESTIONS[S.order[i]], a = S.ans[i]; return a.length===Q.c.length && Q.c.every(c=>a.includes(c)); };
+
+  function finish(){
+    clearInterval(tick); $("modal").classList.remove("show");
+    if (!S.done){ S.done = true; S.end = Date.now(); store.set(S); saveAttempt(); }
+    $("topbar").classList.add("hidden"); show("result"); renderResult(); window.scrollTo({top:0});
+  }
+
+  function renderResult(){
+    if (!S.id){ S.id = Date.now().toString(36); store.set(S); }
+    saveAttempt(); updateHistInfo();
+    const n = S.order.length, right = S.order.filter((_,i)=>isRight(i)).length;
+    const pct = Math.round(right/n*1000)/10, pass = pct >= PASS;
+    const ring = $("ring"); ring.style.setProperty("--p", pct); ring.style.setProperty("--c", pass?"var(--ok)":"var(--bad)");
+    $("pct").textContent = (pct%1?pct.toFixed(1):pct)+"%";
+    $("badge").className = "badge " + (pass?"ok":"bad");
+    $("badge").textContent = pass ? "APROVADO" : "REPROVADO";
+    $("resTitle").textContent = `${right} de ${n} acertos`;
+    const need = Math.ceil(n*PASS/100);
+    $("resSub").textContent = pass ? `Você passou da nota mínima de ${PASS}% (${need} acertos).`
+                                   : `Faltaram ${need-right} acertos para a nota mínima de ${PASS}% (${need} acertos).`;
+    $("resTime").textContent = `Tempo: ${fmt((S.end-S.start)/1000)}`;
+
+    const by = {};
+    S.order.forEach((qi,i) => { const t = QUESTIONS[qi].t; by[t] = by[t] || {r:0,n:0}; by[t].n++; if (isRight(i)) by[t].r++; });
+    const rows = Object.keys(by).map(t => ({t, ...by[t], p: Math.round(by[t].r/by[t].n*100)})).sort((a,b)=>a.p-b.p || b.n-a.n);
+
+    $("topicList").innerHTML = rows.map(r => {
+      const col = r.p>=PASS ? "var(--ok)" : r.p>=50 ? "var(--warn)" : "var(--bad)";
+      return `<div class="topic"><div>${TOPICS[r.t].nome}<div class="muted" style="font-size:12px">${r.r}/${r.n} certas</div></div>
+              <div class="bar"><div style="width:${r.p}%;background:${col}"></div></div><div class="pct" style="color:${col}">${r.p}%</div></div>`;
+    }).join("");
+
+    const weak = rows.filter(r => r.p < PASS);
+    $("studyList").innerHTML = weak.length ? weak.map(r =>
+      `<div class="study ${r.p>=50?"mid":""}"><b>${TOPICS[r.t].nome}: ${r.p}% (${r.r}/${r.n})</b>${TOPICS[r.t].dica}<small>📖 ${TOPICS[r.t].guia.replace("Guia ","Guia de Estudo, ")}</small></div>`
+    ).join("") : `<div class="study mid" style="border-color:var(--ok);background:var(--ok-soft)"><b>Nenhum tema abaixo de ${PASS}% 🎉</b>Revise as questões que errou abaixo para chegar ainda mais preparado.</div>`;
+
+    renderReview("all");
+  }
+
+  function renderReview(f){
+    [...$("filters").children].forEach(b => b.classList.toggle("on", b.dataset.f===f));
+    const out = [];
+    S.order.forEach((qi,i) => {
+      const ok = isRight(i);
+      if (f==="wrong" && ok) return; if (f==="right" && !ok) return; if (f==="flag" && !S.flags[i]) return;
+      const Q = QUESTIONS[qi], a = S.ans[i];
+      const li = S.optOrder[i].map((oi,pos) => {
+        const c = Q.c.includes(oi), m = a.includes(oi);
+        const cls = c ? "c" : (m ? "x" : ""), ic = c ? "✓" : (m ? "✗" : "");
+        return `<li class="${cls}"><span class="ic">${ic}</span><span><b>${letters[pos]}.</b> ${Q.o[oi]}${m?" <i style='font-weight:400'>(sua resposta)</i>":""}</span></li>`;
+      }).join("");
+      out.push(`<div class="rev ${ok?"ok":"no"}"><div class="h"><span><b>Questão ${i+1}</b> <span class="tag">${qid(qi)}</span> ·${ok?"✅ Certa":(a.length?"❌ Errada":"⚪ Em branco")}${S.flags[i]?" · ⚑ Marcada":""}</span>
+        <span class="tag">${TOPICS[Q.t].nome}</span></div><div>${Q.q}</div><ul>${li}</ul><div class="exp">💡 ${Q.e}</div></div>`);
+    });
+    $("review").innerHTML = out.length ? out.join("") : `<p class="muted">Nenhuma questão neste filtro.</p>`;
+  }
+
+  // ---------- histórico e relatório ----------
+  function saveAttempt(){
+    const H = hist.get();
+    if (H.some(h => h.id === S.id)) return;
+    const wrong = [], blank = [], topics = {};
+    S.order.forEach((qi,i) => {
+      const t = QUESTIONS[qi].t; topics[t] = topics[t] || [0,0]; topics[t][1]++;
+      if (isRight(i)) topics[t][0]++;
+      else if (S.ans[i].length) wrong.push([qi, S.ans[i]]); else blank.push(qi);
+    });
+    const right = S.order.filter((_,i)=>isRight(i)).length;
+    H.push({id:S.id, date:S.end, n:S.order.length, right, partial:S.partial, secs:Math.round((S.end-S.start)/1000), wrong, blank, topics});
+    hist.set(H);
+  }
+
+  function buildReport(){
+    const H = hist.get(), last = H.find(h => h.id === S.id) || H[H.length-1];
+    const d = ts => new Date(ts).toLocaleString("pt-BR");
+    const pc = (a,b) => b ? Math.round(a/b*100) : 0;
+    const L = [];
+    L.push("# Relatório de erros · Simulado Implementação Técnica WhatsApp Business", "");
+    L.push(`- Gerado em: ${d(Date.now())}`);
+    L.push(`- Tentativas no histórico: ${H.length}`, "");
+
+    L.push("## Última tentativa", "");
+    L.push(`- Data: ${d(last.date)}${last.partial ? " (refazendo só as erradas)" : ""}`);
+    L.push(`- Resultado: ${last.right}/${last.n} (${pc(last.right,last.n)}%) · ${pc(last.right,last.n) >= PASS ? "APROVADO" : "REPROVADO"} · tempo ${fmt(last.secs)}`, "");
+    L.push("| Tema | Acertos | % |", "|---|---|---|");
+    Object.keys(last.topics).sort((a,b)=>pc(...last.topics[a])-pc(...last.topics[b])).forEach(t => {
+      const [r,n] = last.topics[t]; L.push(`| ${TOPICS[t].nome} | ${r}/${n} | ${pc(r,n)}% |`);
+    });
+    L.push("");
+
+    // contagem acumulada
+    const qErr = {}, tErr = {}, tSeen = {};
+    H.forEach(h => {
+      Object.entries(h.topics).forEach(([t,[r,n]]) => { tSeen[t]=(tSeen[t]||0)+n; tErr[t]=(tErr[t]||0)+(n-r); });
+      h.wrong.forEach(([qi]) => qErr[qi]=(qErr[qi]||0)+1);
+      h.blank.forEach(qi => qErr[qi]=(qErr[qi]||0)+1);
+    });
+
+    const lastWrong = last.wrong.map(([qi,a]) => ({qi,a})).concat(last.blank.map(qi => ({qi,a:[]})));
+    L.push(`## Questões erradas na última tentativa (${lastWrong.length})`, "");
+    if (!lastWrong.length) L.push("Nenhuma. 🎉", "");
+    lastWrong.sort((x,y)=>(qErr[y.qi]||0)-(qErr[x.qi]||0)).forEach(({qi,a}) => {
+      const Q = QUESTIONS[qi];
+      const txt = plain(Q.q); const short = txt.length > 220 ? txt.slice(0,220)+"…" : txt;
+      L.push(`### ${qid(qi)} · ${TOPICS[Q.t].nome}`);
+      L.push(`- Vezes errada no histórico: **${qErr[qi]||1}**`);
+      L.push(`- Enunciado: ${short}`);
+      L.push(`- Sua resposta: ${a.length ? a.map(o=>plain(Q.o[o])).join(" + ") : "(em branco)"}`);
+      L.push(`- Correta: ${Q.c.map(o=>plain(Q.o[o])).join(" + ")}`, "");
+    });
+
+    L.push("## Histórico acumulado por tema", "");
+    L.push("| Tema | Erros | Questões feitas | % de erro |", "|---|---|---|---|");
+    Object.keys(tSeen).sort((a,b)=>pc(tErr[b],tSeen[b])-pc(tErr[a],tSeen[a])).forEach(t =>
+      L.push(`| ${TOPICS[t].nome} | ${tErr[t]} | ${tSeen[t]} | ${pc(tErr[t],tSeen[t])}% |`));
+    L.push("");
+
+    const rep = Object.entries(qErr).filter(([,c])=>c>=2).sort((a,b)=>b[1]-a[1]);
+    L.push(`## Questões erradas 2 vezes ou mais (${rep.length})`, "");
+    if (!rep.length) L.push("Nenhuma ainda.");
+    rep.forEach(([qi,c]) => { qi=+qi; L.push(`- ${qid(qi)} · ${c}x · ${TOPICS[QUESTIONS[qi].t].nome} · ${plain(QUESTIONS[qi].q).slice(0,120)}…`); });
+    L.push("");
+
+    L.push("## Tentativas", "", "| # | Data | Resultado | Tipo |", "|---|---|---|---|");
+    H.forEach((h,k) => L.push(`| ${k+1} | ${d(h.date)} | ${h.right}/${h.n} (${pc(h.right,h.n)}%) | ${h.partial ? "Só erradas" : "Completa"} |`));
+    return L.join("\n");
+  }
+
+  function updateHistInfo(){
+    const H = hist.get();
+    $("histInfo").textContent = H.length
+      ? `${H.length} tentativa(s) salvas neste navegador. O relatório traz os erros da última tentativa e quantas vezes você errou cada questão e cada tema no histórico.`
+      : "Nenhuma tentativa salva ainda.";
+  }
+
+  let dl;   // namespace de downloads (artifact) ou undefined (arquivo offline)
+  const hasClaude = typeof window.claude === "object" && window.claude && typeof window.claude.use === "function";
+  if (hasClaude) window.claude.use("downloads").then(ns => { dl = ns; if (!ns) $("btnDownload").classList.add("hidden"); }).catch(() => $("btnDownload").classList.add("hidden"));
+
+  async function downloadReport(){
+    const text = buildReport();
+    if (window.AndroidBridge){ try { AndroidBridge.shareText(text, "Relatório de erros do simulado"); $("dlMsg").textContent = "Escolha onde enviar ou salvar o relatório (WhatsApp, Drive, Claude...)."; } catch(e){ $("dlMsg").textContent = "Não foi possível compartilhar. Use “Copiar relatório”."; } return; }
+    const name = `relatorio-erros-simulado-${new Date().toISOString().slice(0,10)}.md`;
+    const msg = $("dlMsg"); msg.textContent = "";
+    if (hasClaude){
+      if (!dl){ msg.textContent = "Download indisponível aqui. Use “Copiar relatório”."; return; }
+      try { await dl.save({filename:name, data:text}); msg.textContent = "Relatório salvo. Envie o arquivo na conversa com o Claude."; }
+      catch(e){
+        const c = e && e.code;
+        msg.textContent = c === "declined" ? "Download cancelado."
+          : c === "rate_limited" ? "Aguarde um instante e tente de novo."
+          : "Não foi possível baixar aqui. Use “Copiar relatório”.";
+      }
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], {type:"text/markdown;charset=utf-8"}));
+      a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      msg.textContent = "Relatório baixado. Envie o arquivo na conversa com o Claude.";
+    }
+  }
+
+  async function copyReport(){
+    const text = buildReport(), box = $("copyBox");
+    if (window.AndroidBridge){ try { AndroidBridge.copyText(text); $("dlMsg").textContent = "Relatório copiado. Cole na conversa com o Claude."; box.classList.add("hidden"); return; } catch(e){} }
+    try { await navigator.clipboard.writeText(text); $("dlMsg").textContent = "Relatório copiado. Cole na conversa com o Claude."; box.classList.add("hidden"); }
+    catch(e){ box.value = text; box.classList.remove("hidden"); box.select(); $("dlMsg").textContent = "Selecione o texto abaixo e copie (Ctrl+C)."; }
+  }
+
+  // eventos
+  $("btnDownload").onclick = downloadReport;
+  $("btnCopy").onclick = copyReport;
+  $("btnClearHist").onclick = () => {
+    const b = $("btnClearHist");
+    if (b.dataset.confirm){ hist.set([]); if (S && S.done) saveAttempt(); delete b.dataset.confirm; b.textContent = "Limpar histórico"; updateHistInfo(); $("dlMsg").textContent = "Histórico limpo (ficou só a tentativa atual)."; }
+    else { b.dataset.confirm = "1"; b.textContent = "Clique de novo para confirmar"; setTimeout(()=>{ delete b.dataset.confirm; b.textContent = "Limpar histórico"; }, 4000); }
+  };
+  $("btnStart").onclick = () => newExam();
+  $("btnResume").onclick = () => openExam();
+  $("btnPrev").onclick = () => { if (S.cur>0){ S.cur--; store.set(S); render(); window.scrollTo({top:0}); } };
+  $("btnNext").onclick = () => { if (S.cur < S.order.length-1){ S.cur++; store.set(S); render(); window.scrollTo({top:0}); } else askFinish(); };
+  $("btnFlag").onclick = () => { S.flags[S.cur] = !S.flags[S.cur]; store.set(S); render(); };
+  $("btnFinish").onclick = askFinish;
+  $("btnCancel").onclick = () => $("modal").classList.remove("show");
+  $("btnConfirm").onclick = finish;
+  $("filters").onclick = e => { if (e.target.dataset.f) renderReview(e.target.dataset.f); };
+  $("btnRetry").onclick = () => { store.del(); show("start"); $("btnResume").classList.add("hidden"); window.scrollTo({top:0}); };
+  $("btnRetryWrong").onclick = () => {
+    const wrong = S.order.filter((qi,i) => !isRight(i));
+    if (!wrong.length) return;
+    newExam(wrong);
+  };
+  document.addEventListener("keydown", e => {
+    if ($("exam").classList.contains("hidden") || $("modal").classList.contains("show")) return;
+    if (e.key==="ArrowRight") $("btnNext").click();
+    if (e.key==="ArrowLeft") $("btnPrev").click();
+  });
+
+  // retomar prova salva
+  const saved = store.get();
+  if (saved && saved.order && !saved.done){ S = saved; $("btnResume").classList.remove("hidden"); }
+  else if (saved && saved.done){ S = saved; show("result"); renderResult(); }
+})();
+</script>
+
+<style>body{padding-bottom:72px}</style>
+<a href="index.html" id="appHome" aria-label="Voltar ao início" style="position:fixed;left:14px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;background:#00463c;color:#fff;text-decoration:none;font:600 14px system-ui,sans-serif;padding:11px 16px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25)">&#8962; Início</a>
+</body>
+</html>

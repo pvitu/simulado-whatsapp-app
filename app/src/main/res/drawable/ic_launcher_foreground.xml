@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Balão de conversa com um check: "mensagem aprovada". Área segura do ícone adaptativo: centro 66x66 de 108x108. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#E6F5C8"
+        android:pathData="M54,30C40.2,30 29,39.8 29,52c0,6.2 2.9,11.8 7.6,15.8L34,78l11.4,-5.6c2.7,0.8 5.6,1.2 8.6,1.2c13.8,0 25,-9.8 25,-22S67.8,30 54,30z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00463C"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M43,52l7.5,7.5L66,44" />
+</vector>

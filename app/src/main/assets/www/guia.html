@@ -117,6 +117,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
    <a href="#qualidade"><b>13</b><span>Qualidade, limites e políticas<small>BTP4.01</small></span></a>
    <a href="#erros"><b>14</b><span>Códigos de erro<small>BTP4.02</small></span></a>
    <a href="#suporte"><b>15</b><span>Suporte e escalonamento<small>BTP4.03</small></span></a>
+   <a href="#trilha"><b>▶</b><span>Trilha oficial: 9 cursos do Blueprint</span></a>
    <a href="#revisao"><b>★</b><span>Revisão final: números para decorar</span></a>
    <a href="#links"><b>↗</b><span>Todos os links de estudo</span></a>
   </div>
@@ -125,7 +126,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 
 <nav class="top" aria-label="Temas">
  <div class="scroll" id="topnav">
-  <a href="#visao">1 Plataforma</a><a href="#suite">2 Business Suite</a><a href="#app">3 App</a><a href="#tokens">4 Tokens</a><a href="#cadastro">5 Cadastro</a><a href="#numeros">6 Números</a><a href="#pagamentos">7 Pagamentos</a><a href="#webhooks">8 Webhooks</a><a href="#modelos">9 Modelos</a><a href="#mensagens">10 Mensagens</a><a href="#flows">11 Flows</a><a href="#ctwa">12 CTWA/CAPI</a><a href="#qualidade">13 Qualidade</a><a href="#erros">14 Erros</a><a href="#suporte">15 Suporte</a><a href="#revisao">★ Revisão</a><a href="#links">Links</a>
+  <a href="#visao">1 Plataforma</a><a href="#suite">2 Business Suite</a><a href="#app">3 App</a><a href="#tokens">4 Tokens</a><a href="#cadastro">5 Cadastro</a><a href="#numeros">6 Números</a><a href="#pagamentos">7 Pagamentos</a><a href="#webhooks">8 Webhooks</a><a href="#modelos">9 Modelos</a><a href="#mensagens">10 Mensagens</a><a href="#flows">11 Flows</a><a href="#ctwa">12 CTWA/CAPI</a><a href="#qualidade">13 Qualidade</a><a href="#erros">14 Erros</a><a href="#suporte">15 Suporte</a><a href="#trilha">▶ Trilha</a><a href="#revisao">★ Revisão</a><a href="#links">Links</a>
  </div>
 </nav>
 
@@ -285,7 +286,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   <li>Gravar em 1080p ou mais, com o mouse visível.</li>
   <li>Se a rejeição diz que o screencast está impreciso: <b>grave um novo</b> e confira as instruções de teste.</li>
  </ul></div>
- <p class="src">Fonte: <a href="https://developers.facebook.com/docs/app-review/submission-guide/screen-recordings">Screen recordings</a> e <a href="https://developers.facebook.com/docs/apps/review/common-rejection-reasons">Common rejection reasons</a>.</p>
+ <p class="src">Fonte: <a href="https://developers.facebook.com/docs/app-review/submission-guide/screen-recordings">Screen recordings</a> e <a href="https://developers.facebook.com/docs/app-review/submission-guide/common-mistakes">Common rejection reasons</a>.</p>
 </section>
 
 <!-- 4 -->
@@ -330,7 +331,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <pre>&lt;script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   window.fbAsyncInit = function () {
-    FB.init({ appId: '&lt;APP_ID&gt;', autoLogAppEvents: true, xfbml: true, version: 'v25.0' });
+    FB.init({ appId: '&lt;APP_ID&gt;', autoLogAppEvents: true, xfbml: true, version: 'v27.0' });
   };
 
   <span class="c">// Registro de sessão: recebe waba_id e phone_number_id</span>
@@ -363,7 +364,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 
  <h3>Troca do code no servidor <span class="tag e">Cai na prova</span></h3>
  <div class="codewrap"><div class="lbl">Servidor → Graph API<button class="copy">Copiar</button></div>
-<pre>GET https://graph.facebook.com/v25.0/oauth/access_token
+<pre>GET https://graph.facebook.com/v27.0/oauth/access_token
     ?client_id=&lt;APP_ID&gt;
     &amp;client_secret=&lt;APP_SECRET&gt;
     &amp;code=&lt;CODE&gt;</pre></div>
@@ -389,7 +390,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
   <li><b>Contas sandbox</b>: simulam um cliente por 30 dias; não enviam mensagens.</li>
   <li>O cliente é dono dos ativos e tem acesso total ao Gerenciador do WhatsApp.</li>
  </ul>
- <div class="box new"><b>MUDOU NA DOCUMENTAÇÃO</b><p>As versões v2 e v3 do cadastro incorporado foram descontinuadas em 15/10/2026, e agora a versão é a v4.</p></div>
+ <div class="box new"><b>MUDOU NA DOCUMENTAÇÃO</b><p>As versões v2 e v3 do cadastro incorporado foram descontinuadas em 15/10/2026, e agora a versão é a v4. A v4 trouxe (em prévia, maio/2026) o fluxo <b>"Phone Number First"</b>, em que o número é informado e verificado logo no início do cadastro.</p></div>
 
  <h3>Migração de número <span class="tag e">Cai na prova</span></h3>
  <div class="box exam"><b>CAI NA PROVA</b>
@@ -415,7 +416,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
  </ul>
 
  <div class="codewrap"><div class="lbl">Registrar o número (define o PIN de 6 dígitos da verificação em duas etapas)<button class="copy">Copiar</button></div>
-<pre>curl -X POST 'https://graph.facebook.com/v25.0/&lt;PHONE_NUMBER_ID&gt;/register' \
+<pre>curl -X POST 'https://graph.facebook.com/v27.0/&lt;PHONE_NUMBER_ID&gt;/register' \
   -H 'Authorization: Bearer &lt;TOKEN&gt;' \
   -H 'Content-Type: application/json' \
   -d '{ "messaging_product": "whatsapp",
@@ -424,10 +425,10 @@ footer{max-width:1000px;margin:0 auto;padding:0 16px 40px;color:var(--muted);fon
 <span class="c"># Resposta: { "success": true }</span></pre></div>
 
  <div class="codewrap"><div class="lbl">Verificação de posse do número<button class="copy">Copiar</button></div>
-<pre>curl -X POST 'https://graph.facebook.com/v25.0/&lt;PHONE_NUMBER_ID&gt;/request_code?code_method=SMS&amp;language=pt_BR' \
+<pre>curl -X POST 'https://graph.facebook.com/v27.0/&lt;PHONE_NUMBER_ID&gt;/request_code?code_method=SMS&amp;language=pt_BR' \
   -H 'Authorization: Bearer &lt;TOKEN&gt;'
 
-curl -X POST 'https://graph.facebook.com/v25.0/&lt;PHONE_NUMBER_ID&gt;/verify_code' \
+curl -X POST 'https://graph.facebook.com/v27.0/&lt;PHONE_NUMBER_ID&gt;/verify_code' \
   -H 'Authorization: Bearer &lt;TOKEN&gt;' -F 'code=000000'</pre></div>
 
  <h3>Verificação em duas etapas (PIN)</h3>
@@ -465,16 +466,16 @@ curl -X POST 'https://graph.facebook.com/v25.0/&lt;PHONE_NUMBER_ID&gt;/verify_co
  <h3>Compartilhar a linha de crédito <span class="tag e">Cai na prova</span></h3>
  <div class="codewrap"><div class="lbl">1) Obter o ID da linha de crédito · 2) Vincular à WABA · 3) Verificar<button class="copy">Copiar</button></div>
 <pre><span class="c"># 1. ID da linha de crédito da SUA empresa (sempre o primeiro passo)</span>
-GET /v25.0/{business-id}/extendedcredits?fields=id,legal_entity_name
+GET /v27.0/{business-id}/extendedcredits?fields=id,legal_entity_name
 
 <span class="c"># 2. Compartilhar e anexar à WABA do cliente</span>
-POST /v25.0/{extended-credit-id}/whatsapp_credit_sharing_and_attach
+POST /v27.0/{extended-credit-id}/whatsapp_credit_sharing_and_attach
      ?waba_id={waba-id}&amp;waba_currency=BRL
 <span class="c"># → { "allocation_config_id": "...", "waba_id": "..." }</span>
 
 <span class="c"># 3. Verificar o compartilhamento</span>
-GET /v25.0/{allocation-config-id}?fields=receiving_credential{id}
-GET /v25.0/{waba-id}?fields=primary_funding_id</pre></div>
+GET /v27.0/{allocation-config-id}?fields=receiving_credential{id}
+GET /v27.0/{waba-id}?fields=primary_funding_id</pre></div>
  <p>Use um <b>token de usuário do sistema</b> com função <b>Editor financeiro</b> (ou admin). Revogar o compartilhamento vale para <b>todas</b> as WABAs do cliente compartilhadas com você.</p>
 
  <h3>Preços: o que o Guia diz <span class="tag e">Cai na prova</span></h3>
@@ -499,7 +500,7 @@ GET /v25.0/{waba-id}?fields=primary_funding_id</pre></div>
  <div class="flow"><span>1. Endpoint HTTPS (certificado válido, <b>não autoassinado</b>)</span><i>→</i><span>2. Painel do app: URL de callback + token de verificação + campos</span><i>→</i><span>3. Assinar o app na WABA: <code>POST /{waba-id}/subscribed_apps</code></span></div>
 
  <div class="codewrap"><div class="lbl">Assinar o app nos webhooks de uma WABA<button class="copy">Copiar</button></div>
-<pre>curl -X POST 'https://graph.facebook.com/v25.0/&lt;WABA_ID&gt;/subscribed_apps' \
+<pre>curl -X POST 'https://graph.facebook.com/v27.0/&lt;WABA_ID&gt;/subscribed_apps' \
   -H 'Authorization: Bearer &lt;TOKEN&gt;'
 <span class="c"># → { "success": true }
 # GET no mesmo endpoint lista os apps assinados; DELETE remove.</span></pre></div>
@@ -752,6 +753,7 @@ public class WebhookController {
   <li><b>Sinalizado (Flagged)</b> e "qualidade baixa": o modelo ainda envia, mas corre risco. Ação certa: <b>analisar o motivo e ajustar o modelo</b>.</li>
   <li>Qualidade vem de feedback (bloqueios, denúncias) e da <b>taxa de leitura</b>, que é o fator que o Guia destaca.</li>
   <li><b>Regularidade (pacing)</b>: a Meta envia para parte do público e segura o resto para <b>colher feedback inicial</b>. Feedback bom libera o envio; ruim interrompe.</li>
+  <li><b>Pacing por portfólio empresarial</b> (dez/2025): além do pacing por modelo, a Meta agrupa em lotes a entrega de campanhas grandes de todo o portfólio.</li>
   <li>Motivos de rejeição: variáveis faltando, fora de ordem ou com <code>#</code>, <code>$</code>, <code>%</code>; violação de política; conteúdo abusivo; duplicata. Cabe apelação.</li>
  </ul>
 
@@ -801,7 +803,7 @@ public class WebhookController {
  </ul>
 
  <div class="codewrap"><div class="lbl">Texto livre (só com a janela aberta)<button class="copy">Copiar</button></div>
-<pre>curl -X POST 'https://graph.facebook.com/v25.0/&lt;PHONE_NUMBER_ID&gt;/messages' \
+<pre>curl -X POST 'https://graph.facebook.com/v27.0/&lt;PHONE_NUMBER_ID&gt;/messages' \
   -H 'Authorization: Bearer &lt;TOKEN&gt;' -H 'Content-Type: application/json' \
   -d '{
     "messaging_product": "whatsapp",
@@ -945,7 +947,7 @@ GET /&lt;WABA_ID&gt;?fields=template_analytics.start(...).end(...).granularity(D
     "custom_data": { "currency": "BRL", "value": 189.90 }
   }]
 }</pre></div>
- <p class="src">Fontes: <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/business-messaging">Conversions API for Business Messaging</a> e <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text">referral</a>. Na documentação, o exemplo de WhatsApp usa <code>page_id</code> ou <code>whatsapp_business_account_id</code> junto com o <code>ctwa_clid</code>.</p>
+ <p class="src">Fontes: <a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging">Conversions API for Business Messaging</a> e <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/text">referral</a>. Na documentação, o exemplo de WhatsApp usa <code>page_id</code> ou <code>whatsapp_business_account_id</code> junto com o <code>ctwa_clid</code>.</p>
 </section>
 
 <!-- 13 -->
@@ -1064,6 +1066,26 @@ GET /&lt;WABA_ID&gt;?fields=template_analytics.start(...).end(...).granularity(D
  <div class="box trap"><b>PEGADINHA</b><p>"Ligar ou mandar e-mail para a Meta" não existe. E o Suporte Direto não é a resposta para quem não é parceiro.</p></div>
 </section>
 
+<!-- TRILHA -->
+<section id="trilha">
+ <h2><span class="n">▶</span>Trilha oficial no Blueprint</h2>
+ <p class="lead">A coleção oficial tem 9 cursos. A tabela liga cada curso e suas aulas à seção deste guia que cobre o assunto. As aulas exigem login no Blueprint.</p>
+ <table class="stack">
+  <thead><tr><th>Curso</th><th>Aulas</th><th>Seção do guia</th></tr></thead>
+  <tbody>
+   <tr><td><a href="https://www.facebookblueprint.com/student/collection/669410/path/712436">Visão geral técnica da Plataforma</a></td><td>Componentes técnicos · Integrar clientes à plataforma</td><td><a href="#visao">1</a></td></tr>
+   <tr><td><a href="https://www.facebookblueprint.com/student/collection/669410/path/712440">Configurar um portfólio empresarial</a></td><td>Introdução ao portfólio · Usuários e contas · Proteção e segurança da marca</td><td><a href="#suite">2</a></td></tr>
+   <tr><td><a href="https://www.facebookblueprint.com/student/collection/669410/path/712437">Configurar contas e ativos</a></td><td>Conteúdo visível só com login</td><td><a href="#app">3 e 4</a></td></tr>
+   <tr><td><a href="https://www.facebookblueprint.com/student/collection/669410/path/712438">Concluir a integração</a></td><td>Integrar clientes · Configurar pagamentos</td><td><a href="#cadastro">5 e 7</a></td></tr>
+   <tr><td><a href="https://www.facebookblueprint.com/student/collection/669410/path/712439">CTWA com a API de Conversões</a></td><td>Enviar eventos pela API de Conversões · Criar anúncios CTWA</td><td><a href="#ctwa">12</a></td></tr>
+   <tr><td><a href="https://www.facebookblueprint.com/student/collection/669410/path/712432">Criar modelos e enviar mensagens</a></td><td>Diretrizes gerais · Categorias · Gerenciar modelos · Noções básicas · Componentes e tipos · Objetos de mensagem</td><td><a href="#modelos">9, 10 e 11</a></td></tr>
+   <tr><td><a href="https://www.facebookblueprint.com/student/collection/669410/path/712433">Análise de modelos</a></td><td>Conteúdo visível só com login</td><td><a href="#mensagens">10 (Análises)</a></td></tr>
+   <tr><td><a href="https://www.facebookblueprint.com/student/collection/669410/path/712435">Solução de problemas e suporte</a></td><td>Manutenção da qualidade · Códigos de erro · Outros problemas · Verificação da empresa · Escalonamento</td><td><a href="#qualidade">13, 14 e 15</a></td></tr>
+   <tr><td><a href="https://www.facebookblueprint.com/student/collection/669410/path/715900">Recursos adicionais</a></td><td>Conteúdo visível só com login</td><td><a href="#links">Links</a></td></tr>
+  </tbody>
+ </table>
+</section>
+
 <!-- REVISÃO -->
 <section id="revisao">
  <h2><span class="n">★</span>Revisão final: números e regras para decorar</h2>
@@ -1120,115 +1142,124 @@ GET /&lt;WABA_ID&gt;?fields=template_analytics.start(...).end(...).granularity(D
  <p class="lead">São os links da sua lista, organizados por tema. Links da Meta que vinham com redirecionamento (<code>l.facebook.com</code>) foram trocados pelo endereço final. Os cursos do Blueprint exigem login.</p>
  <div class="linkgrid">
   <div><h4>Plataforma e parceiros</h4><ul>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/overview#about-the-platform">Sobre a plataforma</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform">Sobre a plataforma</a></li>
    <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/overview">Solution providers: visão geral</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/solution-providers/get-started-for-solution-partners">Começar como Solution Partner</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/solution-providers/get-started-for-tech-providers">Começar como Tech Provider</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/solution-providers/upgrade-to-tech-partner">Upgrade para Tech Partner</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/solution-providers/multi-partner-solutions">Soluções multiparceiro</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api">API de Nuvem</a> · <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started">Começar</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api">API de Gerenciamento</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-solution-partners">Começar como Solution Partner</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/get-started-for-tech-providers">Começar como Tech Provider</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/upgrade-to-tech-partner">Upgrade para Tech Partner</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/multi-partner-solutions">Soluções multiparceiro</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform">API de Nuvem</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started">Começar</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform">API de Gerenciamento</a></li>
    <li><a href="https://developers.facebook.com/docs/graph-api/">Graph API</a></li>
   </ul></div>
   <div><h4>Políticas</h4><ul>
    <li><a href="https://whatsappbusiness.com/policy/">Política de mensagens do WhatsApp Business</a></li>
-   <li><a href="https://www.whatsapp.com/legal/commerce-policy/">Política comercial</a></li>
+   <li><a href="https://www.whatsapp.com/legal/commerce-policy/">Política comercial</a> (hoje redireciona para a Política Empresarial, que reúne as duas)</li>
    <li><a href="https://www.whatsapp.com/legal/business-policy">Política do WhatsApp Business</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/overview/policy-enforcement">Aplicação de políticas</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/policy-enforcement">Aplicação de políticas</a></li>
    <li><a href="https://faq.whatsapp.com/general/security-and-privacy/unauthorized-use-of-automated-or-bulk-messaging-on-whatsapp">Uso não autorizado de mensagens em massa</a></li>
   </ul></div>
   <div><h4>Business Suite, verificação e números</h4><ul>
-   <li><a href="https://developers.facebook.com/docs/development/release/business-verification">Verificação da empresa</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/guides/display-name#display-name-guidelines">Diretrizes do nome de exibição</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/overview/business-accounts#official-business-account">Conta comercial oficial</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/phone-numbers#changing-your-two-step-verification-pin">PIN de duas etapas</a> · <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/phone-numbers#registering-1-800-and-toll-free-numbers">Números 0800</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/reference/registration#register-phone">Registrar número</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/overview/local-storage/">Local Storage</a></li>
+   <li><a href="https://developers.facebook.com/documentation/development/release/business-verification">Verificação da empresa</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/display-names">Diretrizes do nome de exibição</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/official-business-accounts">Conta comercial oficial</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/two-step-verification">PIN de duas etapas</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers">Números 0800</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/registration">Registrar número</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/local-storage">Local Storage</a></li>
    <li><a href="https://business.facebook.com/settings">Configurações do negócio</a> · <a href="https://business.facebook.com/settings/security">Central de Segurança</a></li>
-   <li><a href="https://www.facebook.com/business/help/2058515294227817">Funções no portfólio</a> · <a href="https://www.facebook.com/business/help/159334372093366">Ajuda do Business Manager</a></li>
+   <li><a href="https://www.facebook.com/business/help/1095661473946872">Sobre a verificação da empresa</a> · <a href="https://www.facebook.com/business/help/2058515294227817">Como verificar sua empresa</a></li>
+   <li><a href="https://www.facebook.com/business/help/159334372093366">Documentos aceitos na verificação</a> · <a href="https://www.facebook.com/business/help/322526208728282">Editar dados de empresa verificada</a></li>
+   <li><a href="https://www.facebook.com/business/help/2199735813629697">Adicionar app ao portfólio</a> · <a href="https://www.facebook.com/business/help/3273529806299830">Tipos de conta do WhatsApp</a></li>
+   <li><a href="https://www.facebook.com/business/help/338047025165344">Nome de exibição do WhatsApp Business</a></li>
   </ul></div>
   <div><h4>App, permissões e tokens</h4><ul>
-   <li><a href="https://developers.facebook.com/docs/development/create-an-app">Criar um app</a> · <a href="https://developers.facebook.com/apps">Meus apps</a></li>
-   <li><a href="https://developers.facebook.com/docs/permissions">Permissões</a> · <a href="https://developers.facebook.com/docs/permissions/reference">Referência</a> · <a href="https://developers.facebook.com/docs/apps/features-reference">Recursos</a></li>
+   <li><a href="https://developers.facebook.com/documentation/development/create-an-app">Criar um app</a> · <a href="https://developers.facebook.com/apps">Meus apps</a> (precisa de login)</li>
+   <li><a href="https://developers.facebook.com/documentation/development/permissions">Permissões</a> · <a href="https://developers.facebook.com/documentation/development/features-reference">Recursos</a></li>
    <li><a href="https://developers.facebook.com/docs/app-review/submission-guide/screen-recordings">Gravações de tela da Análise do App</a></li>
-   <li><a href="https://developers.facebook.com/docs/apps/review/common-rejection-reasons">Motivos comuns de rejeição</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/get-started#system-user-access-tokens">Tokens de usuário do sistema</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/get-started#business-integration-system-user-access-tokens">Tokens de integração comercial</a></li>
-   <li><a href="https://developers.facebook.com/docs/facebook-login/access-tokens">Tokens de acesso (Login)</a> · <a href="https://developers.facebook.com/tools/debug/accesstoken">Depurador de token</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/using-the-api#api-limits">Limites da API</a></li>
+   <li><a href="https://developers.facebook.com/docs/app-review/submission-guide/common-mistakes">Motivos comuns de rejeição</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started">Tokens de usuário do sistema</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/overview">Tokens de integração comercial</a></li>
+   <li><a href="https://developers.facebook.com/documentation/facebook-login/guides/access-tokens">Tokens de acesso (Login)</a> · <a href="https://developers.facebook.com/tools/debug/accesstoken">Depurador de token</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started">Limites da API</a></li>
   </ul></div>
   <div><h4>Cadastro incorporado e migração</h4><ul>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/embedded-signup">Cadastro incorporado</a> · <a href="https://developers.facebook.com/docs/whatsapp/embedded-signup/embed-the-flow">Incorporar o fluxo</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/embedded-signup/embed-the-flow#step-7--optional---session-logging">Registro de sessão</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/embedded-signup/pre-filled-data">Dados pré-preenchidos</a> · <a href="https://developers.facebook.com/docs/whatsapp/embedded-signup/pre-verified-numbers">Números pré-verificados</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/embedded-signup/manage-accounts#get-shared-waba-id-with-access-token">Obter WABA compartilhada</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/embedded-signup/webhooks#subscribe-to-a-whatsapp-business-account">Assinar webhooks do cliente</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/embedded-signup/migrating-customer-assets">Migrar ativos de clientes</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/guides/migrate-phone-to-different-waba">Migrar número entre WABAs</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/guides/migrate-templates/">Migrar modelos</a></li>
-   <li><a href="https://developers.facebook.com/docs/facebook-login/facebook-login-for-business/">Login do Facebook para Empresas</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview">Cadastro incorporado</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/implementation">Incorporar o fluxo</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/implementation">Registro de sessão</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/pre-filled-data">Dados pré-preenchidos</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/pre-verified-numbers">Números pré-verificados</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-accounts">Obter WABA compartilhada</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/manage-webhooks">Assinar webhooks do cliente</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support">Migrar ativos de clientes</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/support/migrating-phone-numbers-among-solution-partners-via-embedded-signup">Migrar número entre WABAs</a></li>
+   <li><a href="https://developers.facebook.com/documentation/facebook-login/facebook-login-for-business">Login do Facebook para Empresas</a></li>
   </ul></div>
   <div><h4>Pagamentos e preços</h4><ul>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/embedded-signup/manage-accounts/share-and-revoke-credit-lines">Compartilhar e revogar linha de crédito</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/share-and-revoke-credit-lines">Compartilhar e revogar linha de crédito</a></li>
    <li><a href="https://developers.facebook.com/docs/marketing-api/reference/extended-credit/">Extended credit (referência)</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/pricing">Preços</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages/">Mudanças de out/2026</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/messaging-limits">Limites de mensagens</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Preços</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages/">Mudanças de out/2026</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits">Limites de mensagens</a></li>
   </ul></div>
   <div><h4>Webhooks</h4><ul>
    <li><a href="https://developers.facebook.com/docs/graph-api/webhooks/getting-started">Primeiros passos com webhooks</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/guides/set-up-webhooks">Configurar webhooks</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview">Configurar webhooks</a></li>
    <li><a href="https://developers.facebook.com/docs/graph-api/webhooks/reference/whatsapp-business-account/">Referência dos campos da WABA</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/webhooks/payload-examples">Exemplos de payload</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages">Exemplos de payload</a></li>
    <li><a href="https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account/subscribed_apps/">subscribed_apps</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/webhooks/components#message-template-updates">Webhooks de modelos</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/message_template_status_update">Webhooks de modelos</a></li>
   </ul></div>
   <div><h4>Modelos e mensagens</h4><ul>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates#create-message-templates">Criar modelos</a> · <a href="https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates#edit-a-message-template">Editar</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates#customizing-time-to-live">TTL</a> · <a href="https://developers.facebook.com/docs/whatsapp/business-management-api/authentication-templates">Modelos de autenticação</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/limited-time-offer-templates">Oferta por tempo limitado</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/components#url-buttons">Botões de URL</a> · <a href="https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/components#quick-reply-buttons">Resposta rápida</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/message-templates/guidelines">Diretrizes de modelos</a> (status, qualidade, apelações, pausa)</li>
-   <li><a href="https://developers.facebook.com/docs/graph-api/guides/upload">API de upload retomável</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages/">Enviar mensagens</a> · <a href="https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages/#replies">Respostas</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/guides/sell-products-and-services/set-commerce-settings">Configurações de comércio</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview">Criar modelos</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview">Editar</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages">TTL</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/authentication-templates/authentication-templates">Modelos de autenticação</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/limited-time-offer-templates">Oferta por tempo limitado</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components">Botões de URL</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components">Resposta rápida</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview">Diretrizes de modelos</a> (status, qualidade, apelações, pausa)</li>
+   <li><a href="https://developers.facebook.com/documentation/video-api/graph-api/guides/upload">API de upload retomável</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages">Enviar mensagens</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages">Respostas</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/set-commerce-settings">Configurações de comércio</a></li>
    <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/analytics">Análises</a></li>
   </ul></div>
   <div><h4>Flows</h4><ul>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/flows">WhatsApp Flows</a> · <a href="https://developers.facebook.com/docs/whatsapp/flows/guides/implementingyourflowendpoint">Implementar o endpoint</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/flows/gettingstarted/pre-approved-loan">Adiantamento pré-aprovado</a> · <a href="https://developers.facebook.com/docs/whatsapp/flows/gettingstarted/health-insurance">Seguro</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/flows/gettingstarted/purchase-intent">Intenção de compra</a> · <a href="https://developers.facebook.com/docs/whatsapp/flows/gettingstarted/personalised-offer">Ofertas personalizadas</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows">WhatsApp Flows</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/implementingyourflowendpoint">Implementar o endpoint</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/pre-approved-loan">Adiantamento pré-aprovado</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/health-insurance">Seguro</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/purchase-intent">Intenção de compra</a> · <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/gettingstarted/personalised-offer">Ofertas personalizadas</a></li>
   </ul></div>
   <div><h4>CTWA e API de Conversões</h4><ul>
-   <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/get-started#integration-methods">API de Conversões: métodos de integração</a></li>
-   <li><a href="https://developers.facebook.com/docs/marketing-api/fmp-tmp-guides/capi-business-messaging-guidebooks">Manuais da API de Conversões para mensagens</a></li>
-   <li><a href="https://developers.facebook.com/docs/marketing-api/conversions-api/parameters">Parâmetros</a> · <a href="https://developers.facebook.com/docs/marketing-api/conversions-api/using-the-api/">Usar a API</a></li>
-   <li>Permissões: <a href="https://developers.facebook.com/docs/permissions/reference/ads_read/">ads_read</a>, <a href="https://developers.facebook.com/docs/permissions/reference/ads_management/">ads_management</a>, <a href="https://developers.facebook.com/docs/permissions/reference/pages_messaging/">pages_messaging</a>, <a href="https://developers.facebook.com/docs/permissions/reference/page_events/">page_events</a></li>
+   <li><a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/get-started">API de Conversões: métodos de integração</a></li>
+   <li><a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging">Manuais da API de Conversões para mensagens</a></li>
+   <li><a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters">Parâmetros</a> · <a href="https://developers.facebook.com/documentation/ads-commerce/conversions-api/using-the-api">Usar a API</a></li>
+   <li><a href="https://developers.facebook.com/documentation/development/permissions">Referência de permissões</a> (ads_read, ads_management, pages_messaging, page_events)</li>
    <li><a href="https://developers.facebook.com/docs/features-reference/ads-management-standard-access/">Ads Management Standard Access</a> · <a href="https://developers.facebook.com/docs/meta-business-extension/">Extensão da Meta para Empresas</a></li>
-   <li><a href="https://www.facebook.com/business/help/447834205249495">Ajuda: anúncios de clique para o WhatsApp</a> · <a href="https://www.facebook.com/business/learn/video/whatsapp-ads-that-click-to-message">Vídeo CTWA</a></li>
-   <li><a href="https://adsmanager.facebook.com/adsmanager/">Gerenciador de Anúncios</a></li>
+   <li><a href="https://www.facebook.com/business/help/1583303048513172">Conectar a Página ao WhatsApp</a> (requisito do CTWA) · <a href="https://www.facebook.com/business/learn/video/whatsapp-ads-that-click-to-message">Vídeo CTWA</a></li>
+   <li><a href="https://www.facebook.com/business/help/1050753706106190">Integrações de parceiros para eventos de mensagens</a> · <a href="https://www.facebook.com/business/help/433493041367251">Opções de configuração da API de Conversões</a></li>
+   <li><a href="https://www.facebook.com/business/help/5818684664831465">Criar conjunto de dados</a> · <a href="https://www.facebook.com/business/help/5270377362999582">Qual opção de conjunto de dados</a> · <a href="https://www.facebook.com/business/help/2814101678867149">ID da Página</a></li>
+   <li><a href="https://adsmanager.facebook.com/adsmanager/">Gerenciador de Anúncios</a> (precisa de login)</li>
   </ul></div>
   <div><h4>Qualidade, erros e suporte</h4><ul>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/guides/how-to-monitor-quality-signals">Monitorar sinais de qualidade</a></li>
-   <li><a href="https://www.facebook.com/business/help/896873687365001">Ajuda: qualidade do número</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality">Monitorar sinais de qualidade</a></li>
+   <li><a href="https://www.facebook.com/business/help/896873687365001">Qualidade e limites de mensagens</a> · <a href="https://www.facebook.com/business/help/511126334359303">Métricas dos modelos</a></li>
+   <li><a href="https://www.facebook.com/business/help/2055875911147364">Criar modelos (Gerenciador do WhatsApp)</a> · <a href="https://www.facebook.com/business/help/2047376461998278">Excluir modelos</a></li>
    <li><a href="https://developers.facebook.com/docs/graph-api/guides/error-handling">Tratamento de erros da Graph API</a></li>
-   <li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes/">Códigos de erro da API de Nuvem</a></li>
+   <li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes">Códigos de erro da API de Nuvem</a></li>
    <li><a href="https://developers.facebook.com/docs/graph-api/reference/debug_token/">debug_token</a></li>
    <li><a href="https://business.facebook.com/direct-support/">Suporte Direto</a> · <a href="https://developers.facebook.com/support/">Suporte ao desenvolvedor</a></li>
    <li><a href="https://metastatus.com/whatsapp-business-api">Status da API</a></li>
   </ul></div>
   <div><h4>Cursos no Blueprint (precisa de login)</h4><ul>
-   <li><a href="https://certifications.facebookblueprint.com/student/collection/669410/path/712436/activity/652799">Planejamento técnico</a></li>
-   <li><a href="https://certifications.facebookblueprint.com/student/collection/669410/path/712437">Contas e ativos</a></li>
-   <li><a href="https://certifications.facebookblueprint.com/student/collection/669410/path/712438/activity/652095">Cadastro incorporado</a></li>
-   <li><a href="https://certifications.facebookblueprint.com/student/collection/669410/path/712439/activity/651848">API de Conversões e CTWA</a></li>
-   <li><a href="https://certifications.facebookblueprint.com/student/collection/669410/path/712432">Modelos e mensagens</a></li>
-   <li><a href="https://certifications.facebookblueprint.com/student/collection/669410/path/712435/activity/652275">Solução de problemas e suporte</a></li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410-implementacao-tecnica-do-whatsapp-para-empresas-com-certificacao-meta">Coleção completa</a></li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410/path/712436">Visão geral técnica da Plataforma</a> (30 min)</li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410/path/712437">Configurar contas e ativos</a></li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410/path/712438">Concluir a integração</a> (19 min: integração e pagamentos)</li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410/path/712439">CTWA com a API de Conversões</a></li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410/path/712440">Configurar um portfólio empresarial</a> (17 min)</li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410/path/712432">Criar modelos e enviar mensagens</a> (1,5 h)</li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410/path/712433">Análise de modelos</a></li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410/path/712435">Solução de problemas e suporte</a></li>
+   <li><a href="https://www.facebookblueprint.com/student/collection/669410/path/715900">Recursos adicionais</a></li>
   </ul></div>
  </div>
 </section>
 </main>
 
-<footer>Montado em 30/11/2026 a partir do Guia de Estudo (pt-BR), da documentação da Meta consultada nessa data e do gabarito oficial do simulado. A plataforma muda com frequência: quando o Guia e a documentação divergem, o material indica as duas versões. Exemplos de código em Node e Java são ilustrativos.</footer>
+<footer>Montado em 30/11/2026 e revisado em 03/12/2026 (links atualizados para os endereços novos da documentação) a partir do Guia de Estudo (pt-BR), da documentação da Meta consultada nessa data e do gabarito oficial do simulado. A plataforma muda com frequência: quando o Guia e a documentação divergem, o material indica as duas versões. Exemplos de código em Node e Java são ilustrativos.</footer>
 
 <script>
 {
@@ -1262,7 +1293,6 @@ GET /&lt;WABA_ID&gt;?fields=template_analytics.start(...).end(...).granularity(D
   document.querySelectorAll('main section').forEach(s => navObs.observe(s));
 }
 </script>
-
 <style>body{padding-bottom:72px}</style>
 <a href="index.html" id="appHome" aria-label="Voltar ao início" style="position:fixed;left:14px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;background:#00463c;color:#fff;text-decoration:none;font:600 14px system-ui,sans-serif;padding:11px 16px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25)">&#8962; Início</a>
 </body>

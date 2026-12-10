@@ -3,6 +3,8 @@
 App Android com o **guia de estudo** e o **simulado de 60 questões** para o exame
 Meta Certified WhatsApp Business Technical Implementation. Funciona offline.
 
+Desenvolvido por **Paulo Vitor Temoteo Araújo** · [GitHub](https://github.com/pvitu) · [LinkedIn](https://www.linkedin.com/in/pvitu/)
+
 ## Como baixar o APK
 1. Abra a aba **Releases** deste repositório (ou **Actions → último build → Artifacts**).
 2. Baixe o arquivo `SimuladoWhatsApp-vN.apk` no celular.

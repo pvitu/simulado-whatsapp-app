@@ -100,6 +100,47 @@ h3{margin:28px 0 12px;font-size:19px}
 .modal.show{display:flex}
 .modal .card{max-width:440px}
 .hidden{display:none!important}
+/* feedback imediato */
+.choice.right{border-color:#5fb487;background:var(--ok-soft)}
+.choice.right .mk{background:var(--ok);border-color:var(--ok)}
+.choice.wrong{border-color:#e08a83;background:var(--bad-soft)}
+.choice.wrong .mk{background:var(--bad);border-color:var(--bad)}
+.choice.locked{cursor:default}
+.choice.locked:hover{background:inherit}
+.choice.locked.right:hover{background:var(--ok-soft)}.choice.locked.wrong:hover{background:var(--bad-soft)}
+.fb{border-radius:10px;padding:14px 16px;margin:6px 0 4px;font-size:15px;line-height:1.55}
+.fb b.h{display:block;font-size:16px;margin-bottom:6px}
+.fb.ok{background:var(--ok-soft);border:1px solid #9fd3b5}
+.fb.no{background:var(--bad-soft);border:1px solid #eab3ae}
+.fb.mid{background:var(--brand-soft);border:1px solid #a9c6ea}
+.fb .ans{background:#fff;border-radius:8px;padding:8px 10px;margin:8px 0;font-weight:600}
+.fb .why{margin-top:6px}
+/* abas de modo */
+.modes{display:flex;gap:6px;background:#e6ebf1;border-radius:12px;padding:4px;margin-bottom:16px}
+.modes button{flex:1;border:0;background:transparent;border-radius:9px;padding:11px 10px;font-weight:650;color:var(--muted);min-height:44px}
+.modes button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+/* flashcards */
+.fc-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.fc-top select{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);min-height:44px;flex:1;min-width:0;background:#fff;color:var(--ink)}
+.fc-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:8px}
+.fc-bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.fc-bar>div{height:100%;background:var(--brand);transition:width .2s}
+.fcard{width:100%;min-height:260px;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:22px 20px;text-align:left;display:flex;flex-direction:column;gap:12px;color:var(--ink);box-shadow:var(--shadow)}
+.fcard:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.fcard .lab{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--brand)}
+.fcard .fq{font-size:19px;font-weight:650;line-height:1.4}
+.fcard .fa{font-size:17px;line-height:1.55;border-top:1px dashed var(--line);padding-top:14px}
+.fcard .tap{margin-top:auto;font-size:13px;color:var(--muted)}
+.fcard.back{border-color:#a9c6ea;background:#fbfdff}
+.fc-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fc-act .btn{min-height:48px}
+.btn.okb{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.nob{background:#fff;border-color:#e08a83;color:var(--bad)}
+.fc-sum{text-align:center;padding:10px 0}
+.fc-sum b.big{display:block;font-size:40px;line-height:1.1;margin:6px 0}
+.fc-topics{display:grid;gap:6px;margin-top:12px;font-size:14px}
+.fc-topics div{display:grid;grid-template-columns:1fr 90px 46px;gap:10px;align-items:center}
+.fc-topics .bar{height:7px}
 .muted{color:var(--muted)}
 @media(max-width:560px){
   .stats{grid-template-columns:1fr 1fr}
@@ -123,6 +164,35 @@ h3{margin:28px 0 12px;font-size:19px}
 
 <div class="wrap">
 
+  <nav class="modes" id="modes" aria-label="Modo de estudo">
+    <button data-m="sim" class="on">📝 Simulado</button>
+    <button data-m="flash">🗂️ Flashcards</button>
+  </nav>
+
+  <!-- FLASHCARDS -->
+  <section id="flash" class="hidden">
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:22px">Flashcards: conceitos fundamentais</h2>
+      <p class="muted" style="margin:0;font-size:14px">Leia a pergunta, tente lembrar a resposta e toque no cartão para conferir. Depois marque se já sabia. Os cartões que você errar voltam no fim da rodada.</p>
+      <div class="fc-top">
+        <select id="fcTopic" aria-label="Tema"></select>
+        <label class="check" style="font-size:14px"><input type="checkbox" id="fcOnlyNew"> Só os que ainda não domino</label>
+        <button class="btn primary" id="fcStart">Começar</button>
+      </div>
+      <div id="fcPlay" class="hidden">
+        <div class="fc-meta"><span id="fcCount"></span><span id="fcScore"></span></div>
+        <div class="fc-bar"><div id="fcProg"></div></div>
+        <button class="fcard" id="fcCard" aria-live="polite"></button>
+        <div class="fc-act hidden" id="fcAct">
+          <button class="btn nob" id="fcAgain">✗ Ainda não sei</button>
+          <button class="btn okb" id="fcKnow">✓ Já sei</button>
+        </div>
+      </div>
+      <div id="fcDone" class="hidden"></div>
+      <div id="fcStats"></div>
+    </div>
+  </section>
+
   <!-- INÍCIO -->
   <section id="start" class="card hero">
     <h2>Simulado: Implementação Técnica do WhatsApp Business</h2>
@@ -132,7 +202,7 @@ h3{margin:28px 0 12px;font-size:19px}
       <div class="stat"><b>70%</b><span>nota mínima (42 acertos)</span></div>
       <div class="stat"><b>12</b><span>temas (BTP)</span></div>
     </div>
-    <p class="muted" style="font-size:14px">Questões de múltipla escolha. Nas de "Escolha duas", a resposta só conta se as duas estiverem certas. Você pode navegar, marcar questões para revisar e entregar quando quiser.</p>
+    <p class="muted" style="font-size:14px">Questões de múltipla escolha. Ao responder, você vê <b>na hora</b> se acertou, com a explicação. A resposta fica <b>travada</b>: para refazer, finalize a prova e use "Refazer". Nas de "Escolha duas", a questão só conta se as duas estiverem certas.</p>
     <div class="opts">
       <label class="check"><input type="checkbox" id="optShuffleQ" checked> Embaralhar a ordem das questões</label>
       <label class="check"><input type="checkbox" id="optShuffleO" checked> Embaralhar as alternativas</label>
@@ -160,6 +230,7 @@ h3{margin:28px 0 12px;font-size:19px}
       </div>
       <div class="qtext" id="qtext"></div>
       <div id="choices"></div>
+      <div id="fb"></div>
       <div class="nav">
         <button class="btn flag" id="btnFlag">⚑ Marcar para revisar</button>
         <div class="r">
@@ -171,7 +242,8 @@ h3{margin:28px 0 12px;font-size:19px}
         <summary>Mapa das questões</summary>
         <div class="grid" id="grid"></div>
         <div class="legend">
-          <span><i style="background:var(--brand-soft);border:1px solid #a9c6ea"></i>Respondida</span>
+          <span><i style="background:var(--ok-soft);border:1px solid #9fd3b5"></i>Certa</span>
+          <span><i style="background:var(--bad-soft);border:1px solid #eab3ae"></i>Errada</span>
           <span><i style="background:#fff;border:1px solid var(--line)"></i>Em branco</span>
           <span><i style="background:var(--warn);border-radius:50%"></i>Marcada</span>
         </div>
@@ -517,6 +589,158 @@ Quais partes deste modelo podem ser editadas após a aprovação? (Escolha duas.
  e:`Por ter acesso amplo, o usuário do sistema admin deve ser usado <b>só para criar outros usuários do sistema</b>, sem acesso aos ativos. Para operar os ativos, use um usuário do sistema comum (guia p. 12).`}
 ];
 
+// Flashcards: conceitos fundamentais por tema (t = tema BTP, q = pergunta, a = resposta).
+// Novos cartões devem ser adicionados no FIM da lista (o índice é o id salvo no aparelho).
+const FLASHCARDS = [
+// ---------- T1 · Requisitos técnicos ----------
+{t:"T1", q:"O que é a API de Nuvem (Cloud API)?", a:"A API <b>hospedada pela Meta</b> para enviar e receber mensagens do WhatsApp. Endpoint de envio: <code>POST /{phone-number-id}/messages</code>."},
+{t:"T1", q:"Para que serve a API de Gerenciamento do WhatsApp Business?", a:"Para <b>gerenciar</b> a conta: WABA, números de telefone, modelos de mensagem, webhooks e análises."},
+{t:"T1", q:"Qual é a hierarquia dos ativos do WhatsApp?", a:"<b>Portfólio empresarial</b> (Business Manager) → <b>WABA</b> (conta do WhatsApp Business) → <b>números de telefone</b>."},
+{t:"T1", q:"O cliente quer um formulário dentro da conversa (ex.: agendamento). Qual recurso usar?", a:"<b>WhatsApp Flows</b>: telas de formulário dentro do WhatsApp."},
+{t:"T1", q:"Um banco não quer que o parceiro veja dados sensíveis coletados no WhatsApp. Qual a solução?", a:"<b>Flows com data endpoint</b> apontando para o servidor do banco. Os dados vão criptografados direto para o banco."},
+{t:"T1", q:"O cliente exige que os dados das mensagens fiquem armazenados no país dele. Qual a solução?", a:"<b>Local Storage</b> da API de Nuvem, configurado no registro do número com <code>data_localization_region</code>."},
+{t:"T1", q:"O Local Storage protege os dados em repouso ou em trânsito?", a:"<b>Em repouso</b>. Os dados em trânsito ainda podem ser processados fora do país."},
+{t:"T1", q:"Muitos atendimentos, mas alguns casos raros precisam de uma pessoa. O que recomendar?", a:"<b>Chatbot + agente humano</b>. A política exige um caminho claro para atendimento humano."},
+{t:"T1", q:"Como levar pessoas do Facebook ou Instagram direto para a conversa no WhatsApp?", a:"<b>Anúncios de clique para o WhatsApp (CTWA)</b>."},
+
+// ---------- T2 · Escopo e sequência ----------
+{t:"T2", q:"Quais são os marcos de uma implementação?", a:"1. Preparar e planejar → 2. Configurar ativos → 3. Assinar contratos (termos) → 4. Criar a integração."},
+{t:"T2", q:"Quem define os casos de uso e o conteúdo dos modelos: o parceiro ou o cliente?", a:"O <b>cliente</b>. O parceiro cuida da parte técnica: app, webhooks, integração, números e pagamentos."},
+{t:"T2", q:"Qual é o requisito para um teste A/B de fluxos dar certo?", a:"<b>Métricas</b>, como taxa de leitura e tempo de resposta, para comparar as versões."},
+{t:"T2", q:"Como a plataforma é cobrada hoje, segundo o Guia?", a:"<b>Por mensagem de modelo</b> entregue (e não mais por conversa)."},
+{t:"T2", q:"Segundo o Guia, mensagens de atendimento dentro da janela de 24h são cobradas?", a:"<b>Não</b>, são gratuitas. Atenção: a documentação diz que isso mudou em out/2026, mas na prova vale o Guia."},
+{t:"T2", q:"Segundo o Guia, um modelo de utilidade enviado dentro da janela de 24h é cobrado?", a:"<b>Não</b>, é gratuito."},
+{t:"T2", q:"Os limites de mensagens valem por número ou por portfólio?", a:"Por <b>portfólio empresarial</b>, compartilhados entre todos os números."},
+{t:"T2", q:"O que é a janela gratuita de 72 horas?", a:"Conversa iniciada por <b>anúncio CTWA</b> ou pelo botão da Página: se a empresa responder em até 24h, todas as mensagens ficam grátis por <b>72h</b>."},
+{t:"T2", q:"Em que datas a Meta pode mudar os preços?", a:"Só em <b>1º de janeiro, abril, julho e outubro</b>."},
+
+// ---------- T3 · Contas e permissões ----------
+{t:"T3", q:"A empresa já usa o Business Suite, mas você não tem acesso. O que fazer?", a:"Pedir a um <b>admin que convide você</b>. Nunca peça senha nem crie outro portfólio."},
+{t:"T3", q:"Qual é o uso recomendado do usuário do sistema admin?", a:"Só <b>criar outros usuários do sistema</b>, sem dar a ele acesso aos ativos."},
+{t:"T3", q:"Qual função do portfólio pode editar formas de pagamento?", a:"<b>Editor financeiro</b>. O analista financeiro só visualiza."},
+{t:"T3", q:"O cliente é dono das campanhas e do faturamento. Como acessar a conta de anúncios dele?", a:"<b>Solicitando acesso</b> à conta de anúncios dele."},
+{t:"T3", q:"Qual é um requisito para a verificação da empresa?", a:"Ter um <b>endereço físico</b>."},
+{t:"T3", q:"Quanto tempo leva a verificação da empresa?", a:"De <b>10 minutos a 14 dias úteis</b>."},
+{t:"T3", q:"O que a verificação da empresa desbloqueia?", a:"Limites de mensagem maiores, <b>até 20 números</b>, conta comercial oficial (selo azul) e Acesso avançado na Análise do App."},
+{t:"T3", q:"Empresa não verificada: quantos clientes únicos pode alcançar com conversas iniciadas pela empresa?", a:"<b>250</b> clientes únicos em 24h."},
+{t:"T3", q:"E as conversas iniciadas pelo cliente, têm limite?", a:"<b>Não</b>, são ilimitadas."},
+{t:"T3", q:"Quanto dura um token de usuário do sistema do tipo \"expira\"?", a:"<b>60 dias</b>. O outro tipo não expira."},
+{t:"T3", q:"Primeiro passo de um parceiro para configurar o pagamento da WABA do cliente?", a:"<b>Obter o ID da linha de crédito</b> da sua empresa: <code>GET /{business-id}/extendedcredits</code>."},
+{t:"T3", q:"Qual tipo de parceiro tem linha de crédito e fatura o cliente diretamente?", a:"<b>Solution Partner</b> (Parceiro de Soluções). Tech Providers e Tech Partners não têm."},
+
+// ---------- T4 · App e Análise do App ----------
+{t:"T4", q:"Qual tipo de app criar no Meta for Developers para usar o WhatsApp?", a:"<b>Business</b>. O tipo Consumer não dá acesso ao WhatsApp."},
+{t:"T4", q:"Qual é a ordem correta para configurar o app?", a:"Conta de desenvolvedor → <b>criar e configurar o app</b> → adicionar o app ao portfólio empresarial."},
+{t:"T4", q:"Para que serve a permissão <code>whatsapp_business_management</code>?", a:"Ações na <b>WABA</b>: gerenciar modelos, informações da conta e números."},
+{t:"T4", q:"Para que serve a permissão <code>whatsapp_business_messaging</code>?", a:"<b>Enviar e receber mensagens</b>."},
+{t:"T4", q:"O que o screencast da Análise do App precisa mostrar?", a:"Um <b>vídeo</b> com <b>cada permissão sendo usada</b> de ponta a ponta. Imagens, slides ou documentos são rejeitados."},
+{t:"T4", q:"Em que idioma deve estar a interface no screencast?", a:"<b>Inglês</b>, com legendas e explicação dos botões."},
+{t:"T4", q:"A Análise do App foi rejeitada por screencast impreciso. O que fazer?", a:"<b>Gravar um novo screencast</b> correto e conferir as instruções de teste."},
+{t:"T4", q:"Quando o app está pronto para ir à Análise?", a:"Quando você pediu <b>só as permissões necessárias</b>, o app está funcionando e a empresa está verificada."},
+{t:"T4", q:"O que é Acesso avançado a uma permissão?", a:"O nível que permite usar a permissão com <b>dados de outras empresas</b> (seus clientes). Exige a Análise do App."},
+
+// ---------- T5 · Cadastro incorporado e migração ----------
+{t:"T5", q:"O que é o cadastro incorporado (Embedded Signup)?", a:"Um fluxo no <b>site do parceiro</b> em que o cliente cria ou conecta os ativos do WhatsApp e dá acesso ao parceiro. Usa o Login do Facebook para Empresas."},
+{t:"T5", q:"O que a resposta do cadastro incorporado devolve ao parceiro?", a:"Um <b>code</b> (código de troca), e <b>não</b> o token de acesso."},
+{t:"T5", q:"Quanto tempo vale o <code>code</code> do cadastro incorporado?", a:"<b>30 segundos</b>. É de uso único."},
+{t:"T5", q:"Onde e como o <code>code</code> é trocado por um token?", a:"<b>No servidor</b>: <code>GET /oauth/access_token</code> com client_id, client_secret e code. Nunca no front-end."},
+{t:"T5", q:"Como o parceiro recebe o <code>waba_id</code> e o <code>phone_number_id</code>?", a:"Pelo <b>registro de sessão</b>: um evento de mensagem do navegador do tipo <code>WA_EMBEDDED_SIGNUP</code>."},
+{t:"T5", q:"Como o número de telefone é verificado no cadastro incorporado?", a:"Por um código enviado por <b>SMS ou ligação</b>."},
+{t:"T5", q:"O que o parceiro faz depois do cadastro incorporado?", a:"Troca o code pelo token → <b>registra o número</b> → <b>assina os webhooks</b> → compartilha a linha de crédito (se for Solution Partner)."},
+{t:"T5", q:"Qual é o prazo para registrar o número depois do cadastro?", a:"<b>14 dias</b>."},
+{t:"T5", q:"Quais são os dois requisitos para migrar um número entre WABAs?", a:"Empresa <b>verificada</b> e <b>verificação em duas etapas desativada</b>."},
+{t:"T5", q:"Na migração de número, como chega o código OTP?", a:"Por <b>SMS ou voz</b>, no próprio número."},
+{t:"T5", q:"Qual a vantagem de migrar pelo cadastro incorporado?", a:"O cliente pode iniciar, a <b>propriedade dos ativos é concedida automaticamente</b> e são necessárias menos chamadas de API."},
+{t:"T5", q:"Registrar o número novamente é requisito da migração?", a:"<b>Não</b>. O registro é uma etapa <b>depois</b> da migração."},
+
+// ---------- T6 · CTWA e API de Conversões ----------
+{t:"T6", q:"O que é obrigatório para criar anúncios de clique para o WhatsApp?", a:"Uma <b>Página do Facebook vinculada ao número</b> do WhatsApp Business e os <b>criativos</b> do anúncio."},
+{t:"T6", q:"A API de Conversões é obrigatória para usar CTWA?", a:"<b>Não</b>, é recomendada para medir e otimizar."},
+{t:"T6", q:"Onde os anúncios CTWA podem aparecer?", a:"No <b>Facebook e no Instagram</b>: Feed, Marketplace e Stories."},
+{t:"T6", q:"Onde vem o <code>ctwa_clid</code>?", a:"No objeto <b><code>referral</code></b> da primeira mensagem que o usuário envia pelo anúncio."},
+{t:"T6", q:"Para que guardar o <code>ctwa_clid</code>?", a:"Para enviar junto com os eventos (compra, lead) à <b>API de Conversões</b>, atribuindo a conversão ao anúncio."},
+{t:"T6", q:"Em quais casos o <code>ctwa_clid</code> não vem? (gabarito oficial)", a:"Quando o clique foi no <b>Instagram na web</b> ou quando o usuário <b>removeu o cartão do anúncio</b> antes de enviar."},
+{t:"T6", q:"Qual campo do <code>referral</code> diz de qual anúncio veio a conversa?", a:"<b><code>source_id</code></b> (o ID do anúncio). Use-o para direcionar ao fluxo certo."},
+{t:"T6", q:"Quais valores identificam um evento do WhatsApp na API de Conversões?", a:"<code>action_source: \"business_messaging\"</code> e <code>messaging_channel: \"whatsapp\"</code>."},
+{t:"T6", q:"Qual permissão é necessária para enviar eventos do WhatsApp/Messenger pela API de Conversões?", a:"<b><code>page_events</code></b>, além de ads_read, ads_management e whatsapp_business_messaging, entre outras."},
+{t:"T6", q:"O que o Guia recomenda antes de implementar a API de Conversões?", a:"Montar uma <b>força-tarefa</b> entre marketing, engenharia e jurídico."},
+
+// ---------- T7 · Webhooks ----------
+{t:"T7", q:"O que é um webhook?", a:"Um <b>callback HTTP</b>: a Meta chama a sua URL sempre que acontece um evento (mensagem recebida, status, mudança de conta)."},
+{t:"T7", q:"Qual é o requisito do endpoint de webhook?", a:"<b>HTTPS com certificado válido</b>. Certificado autoassinado não é aceito."},
+{t:"T7", q:"Na verificação do webhook (GET), o que o servidor deve responder?", a:"Status 200 com o valor de <b><code>hub.challenge</code></b>, depois de conferir o <code>hub.verify_token</code>."},
+{t:"T7", q:"Como inscrever o app nos webhooks de uma WABA?", a:"<code>POST /{waba-id}/<b>subscribed_apps</b></code>."},
+{t:"T7", q:"O que o campo <code>messages</code> notifica?", a:"<b>Mensagens recebidas</b> e o <b>status</b> das enviadas (sent, delivered, read, failed)."},
+{t:"T7", q:"Qual campo avisa mudança de status de modelo (aprovado, rejeitado...)?", a:"<code>message_template_status_update</code>."},
+{t:"T7", q:"Qual campo avisa mudança na qualidade de um modelo?", a:"<code>message_template_quality_update</code>. Não vem pelo campo de status."},
+{t:"T7", q:"Qual campo avisa violação de política e mudanças na conta?", a:"<code>account_update</code>."},
+{t:"T7", q:"Qual é a boa prática ao receber um webhook?", a:"Responder <b>200 OK na hora</b> e processar de forma <b>assíncrona</b> (fila). E registrar logs para auditoria."},
+{t:"T7", q:"Quais são as duas medidas de segurança recomendadas para o webhook?", a:"Validar a assinatura <code>X-Hub-Signature-256</code> com o <b>App Secret</b> e manter uma <b>allowlist de IPs</b> da Meta atualizada."},
+{t:"T7", q:"Por quanto tempo a Meta reenvia um webhook que falhou?", a:"Até <b>7 dias</b>. Por isso, deduplique pelo <code>wamid</code>."},
+{t:"T7", q:"Qual é a fórmula de capacidade do servidor de webhook?", a:"<b>3 × mensagens enviadas/s + 1 × mensagens recebidas/s</b>. Ex.: 1.000 mps e 40% de resposta = 3.400."},
+{t:"T7", q:"Em que formato chegam os webhooks?", a:"<b>JSON</b>, num POST. <code>object</code> = <code>whatsapp_business_account</code>."},
+
+// ---------- T8 · Modelos ----------
+{t:"T8", q:"Para que servem os modelos de mensagem?", a:"Para <b>iniciar conversas</b> com quem não falou com a empresa nas últimas 24h e deu <b>opt-in</b>."},
+{t:"T8", q:"Quais são as categorias de modelo?", a:"<b>Marketing</b>, <b>Utilidade</b> e <b>Autenticação</b>."},
+{t:"T8", q:"Um modelo de utilidade com cupom de desconto vira o quê?", a:"<b>Marketing</b>. Qualquer conteúdo promocional torna o modelo de marketing."},
+{t:"T8", q:"O que acontece com <code>allow_category_change: true</code> e conteúdo da categoria errada?", a:"A Meta <b>reclassifica e aprova</b> na categoria correta (normalmente marketing)."},
+{t:"T8", q:"E com <code>allow_category_change: false</code> e conteúdo da categoria errada?", a:"O modelo é <b>rejeitado</b>. Para aprovar, corrija o conteúdo."},
+{t:"T8", q:"O que pode ser editado num modelo já aprovado?", a:"Só os <b>componentes</b> (cabeçalho, corpo, rodapé, botões). Nome, idioma e categoria não."},
+{t:"T8", q:"Quantas vezes dá para editar um modelo aprovado?", a:"<b>1 vez a cada 24h</b> e até <b>10 vezes em 30 dias</b>."},
+{t:"T8", q:"O que acontece com o nome de um modelo excluído?", a:"Fica <b>bloqueado por 30 dias</b>."},
+{t:"T8", q:"Quanto tempo leva a aprovação de um modelo?", a:"<b>Até 24 horas</b>."},
+{t:"T8", q:"Quais são as restrições do modelo de autenticação?", a:"Botão <b>OTP</b> obrigatório; <b>sem</b> URL, mídia ou emoji; parâmetros de até 15 caracteres."},
+{t:"T8", q:"Para que serve o modelo de oferta por tempo limitado (LTO)?", a:"Promoções com prazo: mostra <b>contagem regressiva</b> e botão de <b>copiar cupom</b>. É de marketing."},
+{t:"T8", q:"Excluir um modelo pelo nome apaga o quê?", a:"<b>Todas as versões de idioma</b> com esse nome."},
+
+// ---------- T9 · Tipos de mensagem ----------
+{t:"T9", q:"Quando abre a janela de atendimento de 24h?", a:"Quando o <b>usuário</b> envia uma mensagem. Ela reinicia a cada nova mensagem dele."},
+{t:"T9", q:"O que dá para enviar com a janela de 24h aberta?", a:"<b>Mensagens livres e modelos</b>."},
+{t:"T9", q:"E com a janela fechada?", a:"<b>Só modelos</b>. Mensagem livre retorna o erro <b>131047</b>."},
+{t:"T9", q:"A API garante a ordem de entrega das mensagens?", a:"<b>Não</b>. Para garantir, espere o webhook <b>delivered</b> antes de enviar a próxima."},
+{t:"T9", q:"Qual é o throughput padrão de um número?", a:"<b>80 mensagens por segundo</b>, com upgrade automático para até <b>1.000</b>."},
+{t:"T9", q:"Um modelo com mais de 3 botões: como aparece?", a:"<b>2 botões</b> + \"Ver todas as opções\" com o resto. Máximo de 10 botões."},
+{t:"T9", q:"Quantos botões de resposta cabem numa mensagem interativa (fora de modelo)?", a:"<b>3</b>."},
+{t:"T9", q:"Qual componente é obrigatório em todo modelo?", a:"O <b>corpo (body)</b>."},
+{t:"T9", q:"O catálogo do WhatsApp mostra variantes de produto?", a:"<b>Não</b>. Cada combinação vira um item (ex.: 2 temperaturas × 3 leites = 6 itens)."},
+{t:"T9", q:"A resposta da API ao enviar (com <code>wamid</code>) significa que a mensagem foi entregue?", a:"<b>Não</b>, só que foi <b>aceita</b>. A entrega vem pelo webhook de status."},
+{t:"T9", q:"Modelo de autenticação com TTL expirado e usuário offline: o que acontece? (gabarito oficial)", a:"Chega o webhook <b>sent</b> e a mensagem é <b>descartada sem webhook de falha</b>."},
+{t:"T9", q:"Qual é o TTL padrão do modelo de autenticação?", a:"<b>10 minutos</b>."},
+
+// ---------- T10 · Qualidade ----------
+{t:"T10", q:"Qual é o principal fator de qualidade de um modelo, segundo o Guia?", a:"A <b>taxa de leitura</b>, junto com bloqueios e denúncias."},
+{t:"T10", q:"O que é a regularidade (pacing) dos modelos?", a:"A Meta envia o modelo para <b>parte do público</b> e segura o resto para colher <b>feedback inicial</b>. Feedback ruim interrompe o envio."},
+{t:"T10", q:"Quanto tempo dura cada pausa de um modelo?", a:"1ª pausa: <b>3 horas</b>. 2ª pausa: <b>6 horas</b>. Na 3ª vez, o modelo é <b>desativado</b>."},
+{t:"T10", q:"O modelo foi sinalizado (Flagged). O que fazer?", a:"<b>Analisar o motivo e ajustar o modelo</b> (conteúdo, público, frequência)."},
+{t:"T10", q:"A qualidade considera o feedback de qual período?", a:"Dos <b>últimos 7 dias</b>."},
+{t:"T10", q:"O que é obrigatório antes de enviar mensagens iniciadas pela empresa?", a:"O <b>opt-in</b> (consentimento) do usuário."},
+{t:"T10", q:"Quais são os níveis de limite de mensagens?", a:"<b>250</b> → <b>2.000</b> → 10 mil → 100 mil → ilimitado."},
+{t:"T10", q:"O que a política exige quando há automação no atendimento?", a:"Um <b>caminho claro para um humano</b>."},
+
+// ---------- T11 · Solução de problemas ----------
+{t:"T11", q:"Erro 190: o que significa e como resolver?", a:"<b>Token expirado ou inválido</b>. Solução: <b>gerar um novo token</b>."},
+{t:"T11", q:"Erro 131047?", a:"Passaram mais de <b>24h</b> desde a última mensagem do usuário. Use um <b>modelo</b>."},
+{t:"T11", q:"Erro 132000?", a:"O <b>número de parâmetros</b> enviados não bate com as variáveis do modelo."},
+{t:"T11", q:"Erro 132001?", a:"O modelo <b>não existe</b> nesse idioma ou não está aprovado. Confira nome e idioma."},
+{t:"T11", q:"Erro 130429?", a:"Limite de <b>throughput</b> atingido. Diminua a velocidade de envio."},
+{t:"T11", q:"Erro 131026?", a:"Mensagem <b>não entregue</b> (sem WhatsApp, termos não aceitos, app desatualizado)."},
+{t:"T11", q:"Com base em que você deve montar a lógica de tratamento de erros?", a:"Nos campos <b><code>code</code> e <code>details</code></b>. Os títulos serão descontinuados."},
+{t:"T11", q:"A migração de número falhou. Causa mais comum?", a:"A <b>verificação em duas etapas estava ativa</b>."},
+{t:"T11", q:"Erro de permissão ao configurar pagamento com token de sistema. O que falta?", a:"A função de <b>editor financeiro</b> para o usuário do sistema."},
+{t:"T11", q:"Qual é o limite inicial de números registrados por portfólio?", a:"<b>2</b>, podendo chegar a <b>20</b>."},
+
+// ---------- T12 · Suporte ----------
+{t:"T12", q:"Empresa que não é parceira (desenvolvedor não corporativo): onde buscar suporte?", a:"<b>Suporte ao desenvolvedor</b> e <b>Fórum da comunidade</b> de desenvolvedores."},
+{t:"T12", q:"Parceiro de soluções ou parceiro gerenciado: qual canal de suporte?", a:"<b>Suporte Direto</b> (business.facebook.com/direct-support)."},
+{t:"T12", q:"Em quanto tempo o Suporte Direto dá a resposta inicial?", a:"Em até <b>24h em dias úteis</b>."},
+{t:"T12", q:"Pode enviar o token de acesso ao suporte?", a:"<b>Não</b>. Envie a resposta do <b>depurador de token</b> (<code>debug_token</code>)."},
+{t:"T12", q:"Qual dado do erro ajuda o suporte a investigar?", a:"O <b><code>fbtrace_id</code></b>."},
+{t:"T12", q:"Onde ver se a API está fora do ar?", a:"Em <b>metastatus.com</b> (WhatsApp Business API)."},
+{t:"T12", q:"O cliente final de um parceiro procura suporte onde?", a:"No <b>próprio parceiro</b>."},
+{t:"T12", q:"Quais são os níveis de gravidade de um tíquete?", a:"<b>Crítico, Urgente, Padrão e Mitigado</b>."}
+];
+
 </script>
 <script>
 (() => {
@@ -538,7 +762,12 @@ Quais partes deste modelo podem ser editadas após a aprovação? (Escolha duas.
   };
   const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
   const fmt = s => { s=Math.max(0,Math.floor(s)); const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; return (h?h+":":"")+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0"); };
-  const show = id => ["start","exam","result"].forEach(s => $(s).classList.toggle("hidden", s!==id));
+  const show = id => {
+    ["start","exam","result"].forEach(s => $(s).classList.toggle("hidden", s!==id));
+    $("flash").classList.add("hidden");
+    $("modes").classList.toggle("hidden", id === "exam");
+    [...$("modes").children].forEach(b => b.classList.toggle("on", b.dataset.m === "sim"));
+  };
 
   function newExam(ids){
     const sq = $("optShuffleQ").checked, so = $("optShuffleO").checked;
@@ -582,9 +811,14 @@ Quais partes deste modelo podem ser editadas após a aprovação? (Escolha duas.
     const box = $("choices"); box.innerHTML = "";
     S.optOrder[S.cur].forEach((oi, pos) => {
       const b = document.createElement("button");
-      const sel = S.ans[S.cur].includes(oi);
-      b.className = "choice " + (need>1?"multi":"radio") + (sel?" sel":"");
-      b.innerHTML = `<span class="mk">${sel?"✓":""}</span><span class="lt">${letters[pos]}</span><span>${Q.o[oi]}</span>`;
+      const sel = S.ans[S.cur].includes(oi), locked = isLocked(S.cur), isC = Q.c.includes(oi);
+      let st = "";
+      if (locked) st = isC ? " right" : (sel ? " wrong" : "");
+      else if (sel) st = " right";
+      b.className = "choice " + (need>1?"multi":"radio") + st + (locked ? " locked" : "");
+      const mk = st === " right" ? "✓" : (st === " wrong" ? "✗" : "");
+      b.innerHTML = `<span class="mk">${mk}</span><span class="lt">${letters[pos]}</span><span>${Q.o[oi]}</span>`;
+      if (locked) b.setAttribute("aria-disabled", "true");
       b.onclick = () => pick(oi, need);
       box.appendChild(b);
     });
@@ -592,18 +826,48 @@ Quais partes deste modelo podem ser editadas após a aprovação? (Escolha duas.
     $("btnNext").textContent = S.cur === n-1 ? "Revisar e entregar" : "Próxima →";
     $("btnFlag").classList.toggle("on", S.flags[S.cur]);
     $("btnFlag").textContent = S.flags[S.cur] ? "⚑ Marcada para revisar" : "⚑ Marcar para revisar";
-    const answered = S.ans.filter(a => a.length).length;
-    $("answeredPill").textContent = `${answered}/${n} respondidas`;
+    feedback();
+    const answered = S.ans.filter((a,i) => isLocked(i)).length;
+    const ok = S.order.filter((_,i) => isLocked(i) && isRight(i)).length;
+    $("answeredPill").textContent = `${answered}/${n} · ✓ ${ok} · ✗ ${answered - ok}`;
     $("prog").style.width = (answered/n*100)+"%";
     updateGrid();
   }
 
+  // Uma questão fica travada quando: escolha única respondida, ou escolha múltipla
+  // com todas as opções marcadas, ou com alguma opção errada marcada.
+  function isLocked(i){
+    const Q = QUESTIONS[S.order[i]], a = S.ans[i];
+    if (!a.length) return false;
+    return a.length >= Q.c.length || a.some(x => !Q.c.includes(x));
+  }
+
   function pick(oi, need){
-    let a = S.ans[S.cur];
-    if (need === 1) a = [oi];
-    else if (a.includes(oi)) a = a.filter(x => x!==oi);
-    else { a = a.concat(oi); if (a.length > need) a.shift(); }
-    S.ans[S.cur] = a; store.set(S); render();
+    const a = S.ans[S.cur];
+    if (isLocked(S.cur) || a.includes(oi)) return;   // não dá para desmarcar nem trocar
+    S.ans[S.cur] = a.concat(oi); store.set(S); render();
+  }
+
+  function feedback(){
+    const box = $("fb"), i = S.cur, Q = QUESTIONS[S.order[i]], a = S.ans[i];
+    box.innerHTML = "";
+    if (!a.length) return;
+    const div = document.createElement("div");
+    const pos = oi => letters[S.optOrder[i].indexOf(oi)];
+    const corr = Q.c.map(oi => `${pos(oi)}) ${Q.o[oi]}`).join("<br>");
+    if (!isLocked(i)) {
+      div.className = "fb mid";
+      div.innerHTML = `<b class="h">✓ Essa está certa!</b>Falta escolher mais ${Q.c.length - a.length} opção.`;
+    } else if (isRight(i)) {
+      div.className = "fb ok";
+      div.innerHTML = `<b class="h">✅ Resposta correta!</b><div class="why">💡 ${Q.e}</div>`;
+    } else {
+      const wrong = a.filter(x => !Q.c.includes(x)).map(oi => `${pos(oi)}`).join(" e ");
+      div.className = "fb no";
+      div.innerHTML = `<b class="h">❌ Resposta incorreta</b>Você marcou <b>${wrong}</b>, que não está certa.` +
+        `<div class="ans">Resposta correta:<br>${corr}</div><div class="why">💡 <b>Por quê:</b> ${Q.e}</div>`;
+    }
+    box.appendChild(div);
   }
 
   function buildGrid(){
@@ -616,12 +880,13 @@ Quais partes deste modelo podem ser editadas após a aprovação? (Escolha duas.
   }
   function updateGrid(){
     [...$("grid").children].forEach((b,i) => {
-      b.className = (S.ans[i].length?"ans ":"") + (S.flags[i]?"flg ":"") + (i===S.cur?"cur":"");
+      const st = isLocked(i) ? (isRight(i) ? "right " : "wrong ") : (S.ans[i].length ? "ans " : "");
+      b.className = st + (S.flags[i]?"flg ":"") + (i===S.cur?"cur":"");
     });
   }
 
   function askFinish(){
-    const blank = S.ans.filter(a=>!a.length).length, fl = S.flags.filter(Boolean).length;
+    const blank = S.ans.filter((a,i)=>!isLocked(i)).length, fl = S.flags.filter(Boolean).length;
     let t = blank ? `Você deixou <b>${blank}</b> questão(ões) em branco. ` : "Todas as questões foram respondidas. ";
     if (fl) t += `Há <b>${fl}</b> questão(ões) marcada(s) para revisar.`;
     $("modalText").innerHTML = t; $("modal").classList.add("show");
@@ -827,13 +1092,124 @@ Quais partes deste modelo podem ser editadas após a aprovação? (Escolha duas.
     if (e.key==="ArrowLeft") $("btnPrev").click();
   });
 
+
+  // ---------- FLASHCARDS ----------
+  const FKEY = "simulado-wa-flash";
+  const fstore = {
+    get(){ try { return JSON.parse(localStorage.getItem(FKEY)) || {}; } catch(e){ return {}; } },
+    set(v){ try { localStorage.setItem(FKEY, JSON.stringify(v)); } catch(e){} }
+  };
+  let F = null;   // rodada atual: { deck:[ids], pos, flipped, know, again:[] }
+
+  function fcFillTopics(){
+    const M = fstore.get(), sel = $("fcTopic"), cur = sel.value || "all";
+    const count = t => FLASHCARDS.filter((c,i) => (t==="all" || c.t===t)).length;
+    const known = t => FLASHCARDS.filter((c,i) => (t==="all" || c.t===t) && M[i]==="ok").length;
+    sel.innerHTML = "";
+    const add = (v, label) => { const o = document.createElement("option"); o.value = v; o.textContent = label; sel.appendChild(o); };
+    add("all", `Todos os temas (${known("all")}/${count("all")} dominados)`);
+    Object.keys(TOPICS).forEach(t => add(t, `${TOPICS[t].nome} (${known(t)}/${count(t)})`));
+    sel.value = cur;
+  }
+
+  function fcStats(){
+    const M = fstore.get();
+    const rows = Object.keys(TOPICS).map(t => {
+      const ids = FLASHCARDS.map((c,i)=>i).filter(i => FLASHCARDS[i].t === t);
+      const k = ids.filter(i => M[i] === "ok").length, p = Math.round(k / ids.length * 100);
+      const col = p >= 70 ? "var(--ok)" : p > 0 ? "var(--warn)" : "var(--line)";
+      return `<div><span>${TOPICS[t].nome}</span><span class="bar"><span style="display:block;height:100%;width:${p}%;background:${col};border-radius:99px"></span></span><b style="text-align:right">${k}/${ids.length}</b></div>`;
+    }).join("");
+    $("fcStats").innerHTML = `<h3 style="margin:22px 0 4px;font-size:17px">Seu domínio por tema</h3><div class="fc-topics">${rows}</div>` +
+      `<p style="margin-top:12px"><button class="btn ghost" id="fcReset" style="font-size:13px">Zerar progresso dos flashcards</button></p>`;
+    $("fcReset").onclick = () => {
+      const b = $("fcReset");
+      if (b.dataset.c){ fstore.set({}); fcFillTopics(); fcStats(); }
+      else { b.dataset.c = "1"; b.textContent = "Clique de novo para confirmar"; }
+    };
+  }
+
+  function fcBegin(ids){
+    const M = fstore.get(), t = $("fcTopic").value;
+    let deck = ids || FLASHCARDS.map((c,i)=>i).filter(i => t==="all" || FLASHCARDS[i].t===t);
+    if (!ids && $("fcOnlyNew").checked) deck = deck.filter(i => M[i] !== "ok");
+    if (!deck.length){ $("fcDone").innerHTML = `<div class="fb ok"><b class="h">🎉 Você já domina todos os cartões deste tema.</b>Escolha outro tema ou desmarque "Só os que ainda não domino".</div>`; $("fcDone").classList.remove("hidden"); $("fcPlay").classList.add("hidden"); return; }
+    F = { deck: shuffle(deck), pos: 0, flipped: false, know: 0, again: [], total: deck.length };
+    $("fcDone").classList.add("hidden"); $("fcPlay").classList.remove("hidden");
+    fcRender();
+  }
+
+  function fcRender(){
+    const id = F.deck[F.pos], C = FLASHCARDS[id];
+    $("fcCount").textContent = `Cartão ${F.pos+1} de ${F.deck.length}`;
+    $("fcScore").textContent = `✓ ${F.know} · ✗ ${F.again.length}`;
+    $("fcProg").style.width = (F.pos / F.deck.length * 100) + "%";
+    const card = $("fcCard");
+    card.classList.toggle("back", F.flipped);
+    card.innerHTML = `<span class="lab">${TOPICS[C.t].nome}</span><div class="fq">${C.q}</div>` +
+      (F.flipped ? `<div class="fa">${C.a}</div>` : `<span class="tap">Toque para ver a resposta</span>`);
+    $("fcAct").classList.toggle("hidden", !F.flipped);
+  }
+
+  function fcMark(ok){
+    if (!F || !F.flipped) return;
+    const id = F.deck[F.pos], M = fstore.get();
+    M[id] = ok ? "ok" : "again"; fstore.set(M);
+    if (ok) F.know++; else F.again.push(id);
+    F.pos++; F.flipped = false;
+    if (F.pos >= F.deck.length) return fcEnd();
+    fcRender(); $("fcCard").focus();
+  }
+
+  function fcEnd(){
+    $("fcPlay").classList.add("hidden");
+    const n = F.deck.length, k = F.know, wrong = F.again.length;
+    const d = $("fcDone");
+    d.innerHTML = `<div class="fc-sum"><span class="muted">Rodada concluída</span><b class="big">${k}/${n}</b><span class="muted">cartões que você já sabia</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+        ${wrong ? `<button class="btn primary" id="fcRedo">Revisar os ${wrong} que errei</button>` : ""}
+        <button class="btn" id="fcNew">Nova rodada</button></div>`;
+    d.classList.remove("hidden");
+    if (wrong){ const again = F.again.slice(); $("fcRedo").onclick = () => fcBegin(again); }
+    $("fcNew").onclick = () => fcBegin();
+    fcFillTopics(); fcStats();
+  }
+
+  function openFlash(){
+    clearInterval(tick);
+    ["start","exam","result"].forEach(s => $(s).classList.add("hidden"));
+    $("topbar").classList.add("hidden");
+    $("flash").classList.remove("hidden"); $("modes").classList.remove("hidden");
+    [...$("modes").children].forEach(b => b.classList.toggle("on", b.dataset.m === "flash"));
+    fcFillTopics(); fcStats();
+    try { history.replaceState(null, "", "#flashcards"); } catch(e){}
+  }
+
+  function openSim(){
+    try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+    if (S && S.done){ show("result"); renderResult(); }
+    else { show("start"); if (S && S.order && !S.done) $("btnResume").classList.remove("hidden"); }
+  }
+
+  $("modes").onclick = e => { const m = e.target.closest("button")?.dataset.m; if (m === "flash") openFlash(); else if (m === "sim") openSim(); };
+  $("fcStart").onclick = () => fcBegin();
+  $("fcCard").onclick = () => { if (F && !F.flipped){ F.flipped = true; fcRender(); } };
+  $("fcKnow").onclick = () => fcMark(true);
+  $("fcAgain").onclick = () => fcMark(false);
+  document.addEventListener("keydown", e => {
+    if ($("flash").classList.contains("hidden") || !F || $("fcPlay").classList.contains("hidden")) return;
+    if (e.key === " " || e.key === "Enter"){ if (!F.flipped){ e.preventDefault(); F.flipped = true; fcRender(); } }
+    else if (F.flipped && (e.key === "ArrowRight" || e.key === "1")) fcMark(true);
+    else if (F.flipped && (e.key === "ArrowLeft" || e.key === "2")) fcMark(false);
+  });
+
   // retomar prova salva
   const saved = store.get();
   if (saved && saved.order && !saved.done){ S = saved; $("btnResume").classList.remove("hidden"); }
   else if (saved && saved.done){ S = saved; show("result"); renderResult(); }
+  if (location.hash === "#flashcards") openFlash();
 })();
 </script>
-
 <style>body{padding-bottom:72px}</style>
 <a href="index.html" id="appHome" aria-label="Voltar ao início" style="position:fixed;left:14px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;background:#00463c;color:#fff;text-decoration:none;font:600 14px system-ui,sans-serif;padding:11px 16px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25)">&#8962; Início</a>
 </body>

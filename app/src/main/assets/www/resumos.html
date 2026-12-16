@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resumos · Implementação Técnica do WhatsApp</title>
+<meta name="claude:search" content="Resumos de estudo para a certificação Meta de implementação técnica do WhatsApp Business. Página longa com os temas que caíram na prova, resumos das três áreas do curso, tabelas de números para decorar e perguntas rápidas com resposta escondida. Mostra onde o guia do exame, a documentação e o curso divergem.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfcfb,#0d1513);--ink:light-dark(#14211d,#e5efeb);--muted:light-dark(#536660,#9fb5ad);
+--line:light-dark(#dbe3df,#26332e);--soft:light-dark(#f1f6f3,#16201c);--green:#00463c;--green2:light-dark(#00695a,#3fbf9f);--lime:#e6f5c8;--coral:#ff6f59;
+--guia:light-dark(#e6f0ff,#17243a);--guia-b:light-dark(#4a7fd6,#6d98e0);--hot:light-dark(#fff0ec,#3a211c);--warn:light-dark(#fff3cf,#3a3115);--warn-b:light-dark(#e2b93b,#a88a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance}
+a{color:var(--green2)}code{font:.9em ui-monospace,"JetBrains Mono",monospace;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 .3em;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:13px;color:var(--muted);background:var(--soft)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--muted)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--green);color:#fff;padding:34px max(4vw,16px) 30px}
+.hero .in{max-width:1100px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5vw,50px);margin:0 0 10px;color:#fff}
+.hero p{max-width:720px;color:#d6ebe3;margin:0 0 14px;font-size:17px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:#e6f5c8;margin-bottom:20px}
+.hotgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.hotgrid a{display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:14px;color:#fff;text-decoration:none;min-height:44px}
+.hotgrid a:hover,.hotgrid a:focus-visible{background:rgba(230,245,200,.16);outline:2px solid var(--lime)}
+.hotgrid b{display:block;color:var(--lime);font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:17px;margin-bottom:4px}
+.hotgrid span{font-size:14px;color:#d6ebe3}
+.hotlabel{font:600 13px Inter;color:#ffb3a6;margin:0 0 8px}
+</style>
+<header class="hero"><div class="in">
+ <h1>Resumos para a prova</h1>
+ <p>Implementação Técnica do WhatsApp Business. Resumo das três áreas da trilha, com o que caiu na prova e qual resposta marcar quando as fontes discordam.</p>
+ <div class="legend"><span>📘 Guia do exame (dez/2025)</span><span>🌐 Documentação (16/12/2026)</span><span>🎓 Curso do Blueprint</span><span>🔥 Caiu na prova</span><span>⚠️ O curso se contradiz</span></div>
+ <p class="hotlabel">🔥 Caiu na prova, segundo um colega que fez hoje (relato informal)</p>
+ <div class="hotgrid">
+  <a href="#q-fep"><b>Ponto de entrada gratuito</b><span>Dentro da janela gratuita do anúncio, nenhum modelo é cobrado.</span></a>
+  <a href="#q-funcoes"><b>Funções e permissões</b><span>Admin, Funcionário, Analista e Editor financeiro; funções do app.</span></a>
+  <a href="#q-analytics"><b>Últimos 30 dias, tudo</b><span><code style="background:none;border:0;color:#fff;padding:0">analytics</code> com start, end e granularity, sem filtros.</span></a>
+  <a href="#q-modelos"><b>Estratégia de modelos</b><span>Categoria certa, qualidade, frequência, saída e teste A/B.</span></a>
+ </div>
+</div></header>
+
+<style>
+nav.top{background:var(--bg);border-bottom:1px solid var(--line)}
+@media(min-width:900px){nav.top{position:sticky;top:0;z-index:5}}
+nav.top .scroll{display:flex;gap:4px;padding:8px max(4vw,12px);max-width:1180px;margin:0 auto}
+nav.top a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:8px 11px;border-radius:8px;min-height:40px;display:flex;align-items:center}
+nav.top a:hover,nav.top a:focus-visible{background:var(--lime);color:var(--green)}
+main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 60px}
+section{padding:30px 0 10px;border-bottom:1px solid var(--line)}
+section>h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 6px}
+.lead{color:var(--muted);font-size:17px;margin:0 0 16px;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.card h3{font-size:19px;margin:0 0 8px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.card p{margin:6px 0}
+.wide{grid-column:1/-1}
+.box{border-radius:10px;padding:10px 12px;margin:10px 0;border:1px solid var(--line);border-left-width:5px;font-size:15px}
+.box p{margin:3px 0}.box ul{margin:3px 0;padding-left:18px}
+.g{background:var(--guia);border-left-color:var(--guia-b)}
+.w{background:var(--warn);border-left-color:var(--warn-b)}
+.h{background:var(--hot);border-left-color:var(--coral)}
+.k{background:var(--soft);border-left-color:var(--green2)}
+.tip{font-size:14px;color:var(--muted)}
+</style>
+<nav class="top" aria-label="Seções"><div class="scroll">
+ <a href="#como">Como usar</a><a href="#caiu">🔥 O que caiu</a><a href="#area1">1 Contas e ativos</a><a href="#area2">2 Enviar mensagens</a><a href="#area3">3 Suporte contínuo</a><a href="#numeros">Números</a><a href="#perguntas">Perguntas rápidas</a>
+</div></nav>
+
+<main>
+
+<section id="como">
+ <h2>Como responder quando as fontes discordam</h2>
+ <p class="lead">O Guia é de dezembro de 2025; a regra mudou em vários pontos depois disso. Na dúvida, a prova tende a seguir o Guia.</p>
+ <div class="grid">
+  <div class="card"><h3>Regra de decisão</h3><ol style="margin:0;padding-left:20px">
+   <li>Procure <b>pistas de época</b>: "1.000 mensagens grátis", "Meta Business Agent" ou "BSUID" indicam a regra nova.</li>
+   <li>Sem pistas, marque a resposta do <b>📘 Guia</b>.</li>
+   <li>Se a resposta do Guia não estiver nas opções, use a da <b>🌐 documentação</b>.</li></ol>
+   <p class="tip">Não há como confirmar se a prova mudou depois de dez/2025. Seguir o Guia é a melhor aposta, não uma garantia.</p></div>
+  <div class="card"><h3>Fora do Guia: prioridade menor</h3><p>BSUID, nomes de usuário, Meta Business Agent, API de Envio Direto, vários parceiros no mesmo número e eventos automáticos. Estude por último se o tempo for curto.</p></div>
+ </div>
+</section>
+
+<section id="caiu">
+ <h2>🔥 O que caiu na prova</h2>
+ <p class="lead">Os quatro temas do relato, com a resposta que importa e as armadilhas em volta.</p>
+ <div class="grid">
+
+  <div class="card wide" id="q-fep"><h3>1. Ponto de entrada gratuito: o modelo é cobrado?</h3>
+   <div class="box h"><p><b>Resposta segura:</b> dentro da janela de entrada gratuita, <b>nenhum modelo é cobrado</b>, seja marketing, utilidade ou autenticação. É igual na época do Guia e hoje.</p></div>
+   <ul>
+    <li><b>Como abre:</b> o cliente chega pelo anúncio de clique para o WhatsApp <b>e</b> a empresa responde em até <b>24 horas</b>.</li>
+    <li><b>Duração:</b> 📘 o Guia não traz; na época eram <b>72 horas</b>. 🌐🎓 Hoje, <b>até 7 dias</b> (desde 28/09/2026). Se a prova oferecer as duas, é o ponto mais incerto.</li>
+    <li><b>Não confunda com a janela de atendimento:</b> depois de 24h sem mensagem do cliente, a empresa <b>só pode enviar modelo</b>, mesmo que ele saia grátis.</li>
+    <li>🌐 Hoje, o Meta Business Agent continua cobrado dentro da janela gratuita.</li>
+   </ul>
+   <h3 style="margin-top:14px">Cola: este modelo é cobrado?</h3>
+   <div class="scroll"><table>
+    <thead><tr><th>Situação</th><th>📘 Guia / regra de 2025</th><th>🌐 Documentação</th></tr></thead>
+    <tbody>
+     <tr><td>Qualquer modelo na janela de entrada gratuita</td><td><b>Não</b></td><td><b>Não</b></td></tr>
+     <tr><td>Utilidade na janela de 24h</td><td><b>Não</b></td><td><b>Sim</b></td></tr>
+     <tr><td>Utilidade fora da janela</td><td>Sim</td><td>Sim</td></tr>
+     <tr><td>Marketing na janela de 24h</td><td>Sim</td><td>Sim</td></tr>
+     <tr><td>Autenticação na janela de 24h</td><td>Sim</td><td>Sim</td></tr>
+     <tr><td>Texto livre (serviço) na janela de 24h</td><td><b>Não</b></td><td><b>Sim, após 1.000 por número por mês</b></td></tr>
+    </tbody>
+   </table></div>
+  </div>
+
+  <div class="card" id="q-funcoes"><h3>2. Funções de pessoas no portfólio</h3>
+   <table class="stack"><thead><tr><th>📘 Função</th><th>Pode</th><th>Não pode</th></tr></thead><tbody>
+    <tr><td><b>Admin</b></td><td>Configurações, usuários, contas e ferramentas</td><td>–</td></tr>
+    <tr><td><b>Funcionário</b></td><td>Trabalhar nas contas atribuídas e ver configurações</td><td>Alterar configurações</td></tr>
+    <tr><td><b>Analista financeiro</b></td><td><b>Ver</b> transações, faturas, gastos e pagamentos</td><td>Editar</td></tr>
+    <tr><td><b>Editor financeiro</b></td><td><b>Editar</b> cartão, faturas, gastos e pagamentos</td><td>–</td></tr>
+   </tbody></table>
+   <div class="box g"><p>🎓 O curso usa <b>controle total</b>, <b>acesso parcial</b> (básico, ou apps e integrações), <b>financeiro</b> e <b>temporário</b> (3 a 75 dias). Admin ≈ controle total; Funcionário ≈ acesso parcial.</p></div>
+   <p><b>Tipos de usuário (📘):</b> usuário admin (criou e gerencia o ativo) · usuário do sistema admin (cria usuários do sistema; use só para isso) · usuário do sistema (opera os ativos).</p>
+   <p>Erro ao configurar pagamento com token de sistema → falta a função de <b>Editor financeiro</b>.</p>
+  </div>
+
+  <div class="card"><h3>2. Funções no app</h3>
+   <table class="stack"><thead><tr><th>Função</th><th>Pode</th><th>Não pode</th></tr></thead><tbody>
+    <tr><td><b>Administrador</b></td><td>Tudo, inclusive enviar para a Análise do App</td><td>–</td></tr>
+    <tr><td><b>Desenvolvedor</b></td><td>Usar APIs, testar endpoints, ver insights</td><td>Mudar configurações, gerir funções, enviar para análise</td></tr>
+    <tr><td><b>Testador</b></td><td>Testar com números e dados de teste</td><td>Ver produção, mudar configurações</td></tr>
+    <tr><td><b>Análises</b></td><td>Ver métricas</td><td>Usar APIs</td></tr>
+   </tbody></table>
+   <p class="tip">🎓 Vem do curso; o 📘 Guia não detalha. Funções do app mudam no painel do desenvolvedor. Princípio: a <b>menor função necessária</b>.</p>
+   <p><b>Permissões da API:</b> <code>whatsapp_business_management</code> (tudo da WABA) · <code>whatsapp_business_messaging</code> (enviar e receber) · <code>business_management</code> (ativos do portfólio, nem sempre necessária) · <code>catalog_management</code> (catálogo).</p>
+  </div>
+
+  <div class="card" id="q-analytics"><h3>3. Últimos 30 dias, todos os dados e números</h3>
+<pre style="background:#0f1a17;color:#dfeee7;border-radius:10px;padding:12px;font:13px/1.5 ui-monospace,monospace;margin:6px 0">GET /{waba_id}?fields=analytics
+  .start(1763300000)   # agora − 30 dias (UNIX)
+  .end(1765892000)     # agora (UNIX)
+  .granularity(DAY)</pre>
+   <ul>
+    <li>Obrigatórios: <b>start</b>, <b>end</b>, <b>granularity</b>.</li>
+    <li><b>Omita</b> <code>phone_numbers</code>, <code>country_codes</code> e <code>product_types</code>: sem eles, entram todos os números, países e tipos.</li>
+    <li>Conversas e custos: 📘 <code>conversation_analytics</code> · 🌐 indisponível desde 1º/11/2026, usar <code>pricing_analytics</code>.</li>
+    <li><code>template_analytics</code>: só <code>DAILY</code>, 90 dias; <code>template_ids</code> 📘 opcional · 🎓 obrigatório (até 10).</li>
+   </ul>
+  </div>
+
+  <div class="card" id="q-modelos"><h3>4. Estratégia de modelos</h3>
+   <div class="box k"><p><b>Decidir a categoria:</b> código com botão → Autenticação · transação sem promoção → Utilidade · todo o resto, inclusive misto ou vago → <b>Marketing</b>.</p></div>
+   <ul>
+    <li>Opt-in antes de iniciar conversa, citando o WhatsApp e o nome da empresa.</li>
+    <li>Segmentar, personalizar, evitar datas de pico, <b>parar</b> quando a pessoa deixa de interagir.</li>
+    <li>Sempre dar <b>saída</b> no marketing (resposta rápida "Cancelar inscrição").</li>
+    <li>Teste A/B: <b>modelos diferentes</b>, comparando leitura e cliques. Modelo ruim custa o mesmo que bom.</li>
+    <li>Modelo aprovado não muda de categoria: crie outro.</li>
+    <li>Qualidade: a <b>taxa de leitura</b> pesa mais, além de bloqueios e denúncias.</li>
+   </ul>
+  </div>
+
+ </div>
+</section>
+
+<section id="area1">
+ <h2>Área 1 · Contas, permissões e ativos</h2>
+ <p class="lead">App, webhooks, tokens, onboarding, pagamentos, anúncios e portfólio.</p>
+ <div class="grid">
+
+  <div class="card"><h3>A plataforma</h3>
+   <p>Não é um app: é um conjunto de APIs. <b>Macete:</b> <i>Nuvem</i> conversa, <i>Gerenciamento</i> administra.</p>
+   <ul>
+    <li><b>Graph API:</b> base HTTP. <b>API de Nuvem:</b> registrar número, enviar e receber. <b>Gerenciamento:</b> contas, números, modelos, qualidade.</li>
+    <li>Mínimo para enviar: portfólio → WABA → número (da empresa, com código de país e área, que recebe SMS ou ligação; código curto não).</li>
+    <li><b><code>200 OK</code> não é entrega:</b> não há API para checar se o número tem WhatsApp; a falha chega depois, pelo webhook.</li>
+    <li><b>Armazenamento local:</b> país onde os dados ficam <b>em repouso</b> (finanças, saúde, governo).</li>
+    <li>Selo de conta oficial é <b>opcional</b> e só após aprovar o nome de exibição. Catálogos não aceitam variáveis.</li>
+   </ul></div>
+
+  <div class="card"><h3>Quem faz o quê</h3>
+   <table class="stack"><thead><tr><th></th><th>Linha de crédito</th><th>Quem paga a Meta</th></tr></thead><tbody>
+    <tr><td><b>Parceiro de soluções</b></td><td>Tem e pode compartilhar</td><td>Parceiro (linha compartilhada) ou o cliente</td></tr>
+    <tr><td><b>Provedor de tecnologia</b></td><td>Não tem</td><td>O cliente</td></tr>
+    <tr><td><b>Desenvolvedor direto</b></td><td>Não se aplica</td><td>A própria empresa</td></tr>
+   </tbody></table>
+   <p><b>Macete:</b> se exige código, é do parceiro (app, webhooks, CRM, chatbot, testes). Se exige decisão de negócio, é do cliente (número, consentimentos, pagamento, casos de uso, texto dos modelos).</p>
+   <p><b>Marcos:</b> planejar → configurar ativos → aceitar termos → construir a integração. Separe desenvolvimento e produção com número e WABA próprios; lance em fases.</p></div>
+
+  <div class="card"><h3>App e conta de desenvolvedor</h3>
+   <ul>
+    <li>📘 Ordem: conta de desenvolvedor → app → adicionar ao portfólio.</li>
+    <li>App do tipo <b>Empresa (Business)</b>; é ele que libera o WhatsApp.</li>
+    <li>Primeiro teste: até <b>5</b> destinatários confirmados, modelo <code>hello_world</code>.</li>
+    <li>Catálogo: publicar produtos, vincular à WABA e ligar <code>is_catalog_visible: true</code> (vem desligado).</li>
+   </ul></div>
+
+  <div class="card"><h3>Webhooks</h3>
+   <ul>
+    <li>HTTPS com certificado válido; <b>autoassinado não serve</b>.</li>
+    <li><b>GET</b> (verificação): conferir <code>hub.verify_token</code> e devolver <code>hub.challenge</code>. <b>POST</b> (evento): responder <code>200 OK</code> e processar depois.</li>
+    <li>Origem: SHA256 do payload com a <b>chave secreta do app</b>, comparado ao <code>X-Hub-Signature-256</code>.</li>
+    <li>Reenvio: 🌐 até <b>7 dias</b> · 🎓 até 36 horas. Pode haver duplicatas: a desduplicação é sua. A Meta não guarda eventos.</li>
+    <li>Capacidade: o gabarito oficial usa <b>3 × enviadas + 1 × recebidas</b> (1.000 mps, 40% de resposta = 3.400).</li>
+    <li>Assinar: <code>POST /{waba_id}/subscribed_apps</code> (GET lista, DELETE remove).</li>
+   </ul></div>
+
+  <div class="card"><h3>Campos de webhook</h3>
+   <table class="stack"><thead><tr><th>Campo</th><th>Avisa sobre</th></tr></thead><tbody>
+    <tr><td><code>messages</code></td><td>Mensagens recebidas e status das enviadas</td></tr>
+    <tr><td><code>message_template_status_update</code></td><td>Modelo aprovado, rejeitado, pausado, desativado</td></tr>
+    <tr><td><code>message_template_quality_update</code></td><td>Qualidade do modelo</td></tr>
+    <tr><td><code>template_category_update</code></td><td>📘 Categoria anterior e nova</td></tr>
+    <tr><td><code>phone_number_quality_update</code></td><td>Qualidade do número</td></tr>
+    <tr><td><code>phone_number_name_update</code></td><td>Nome de exibição aprovado ou rejeitado</td></tr>
+    <tr><td><code>account_update</code></td><td>Alteração, violação ou banimento da WABA</td></tr>
+    <tr><td><code>business_capability_update</code></td><td>Novos limites de mensagens ou de números</td></tr>
+    <tr><td><code>security</code></td><td>Confirmação em duas etapas</td></tr>
+   </tbody></table></div>
+
+  <div class="card"><h3>Tokens</h3>
+   <div class="box g"><p>📘 Token de dados do cliente = <b>usuário do sistema de integração comercial</b> · 🎓 token com <b>escopo de integração</b>.</p></div>
+   <ul>
+    <li>Desenvolvedor direto: usuário do sistema. Provedor de tecnologia: escopo de integração. Parceiro de soluções: <b>os dois</b>.</li>
+    <li>Troca do código: <code>GET /oauth/access_token?client_id&amp;client_secret&amp;code</code>, <b>de servidor para servidor</b>.</li>
+    <li>Depois: ID da WABA → ID do número → registrar → assinar webhooks → teste → anexar o usuário do sistema.</li>
+    <li>Token de sistema: <b>não expira</b> (acesso offline, aceita o risco) ou <b>60 dias</b> (menos risco, exige renovar).</li>
+    <li>API de Gerenciamento: <b>5.000 chamadas por hora, por app, por WABA ativa</b>.</li>
+   </ul></div>
+
+  <div class="card"><h3>Análise do App</h3>
+   <ul>
+    <li><b>Acesso padrão:</b> só dados de quem tem função no app. <b>Avançado:</b> exige a análise e é necessário para atender clientes.</li>
+    <li>📘 Está pronto para análise <b>depois de solicitar só as permissões necessárias</b>.</li>
+    <li>Uma <b>gravação de tela por permissão</b>, interface em inglês ou com legendas. A gravação mostra <b>como</b>; o formulário diz <b>por quê</b>.</li>
+    <li>Descrição própria por permissão, sem copiar e colar. Resposta em até uma semana.</li>
+   </ul></div>
+
+  <div class="card"><h3>Onboarding do cliente</h3>
+   <div class="box g"><p>📘 Fluxo = <b>cadastro incorporado</b> · 🎓 fluxo do <b>Gerenciador do WhatsApp</b> (obrigatório para integrações novas; o incorporado virou legado). Sem pista de época, marque o Guia.</p></div>
+   <ul>
+    <li>SDK do Facebook para JavaScript, <code>config_id</code>, <code>FB.login()</code>, botão, troca do código.</li>
+    <li>O cliente precisa ser <b>administrador</b> do portfólio e confirma o número com código de <b>6 dígitos</b>.</li>
+    <li>O número não pode estar ativo no WhatsApp comum ou no app WhatsApp Business.</li>
+    <li>Vários parceiros no mesmo número: <b>adicione uma integração</b>, sem migrar nem compartilhar tokens.</li>
+   </ul></div>
+
+  <div class="card"><h3>Migração de número</h3>
+   <ul>
+    <li><b>Passo 1:</b> desativar a confirmação em duas etapas. Sem isso, nada avança.</li>
+    <li>Pelo onboarding (padrão): cria os ativos, dá a propriedade ao cliente, menos chamadas. Programática: só se o parceiro ficar com a WABA.</li>
+    <li>Acompanham o número: nome de exibição, qualidade do <b>número</b>, limites, selo e modelos aprovados.</li>
+    <li>⚠️ A qualidade dos <b>modelos</b> recomeça como <b>DESCONHECIDO</b>.</li>
+   </ul></div>
+
+  <div class="card"><h3>Pagamentos e linha de crédito</h3>
+   <ol style="margin:0;padding-left:20px">
+    <li>📘 <b>Primeiro:</b> buscar o ID da linha, <code>GET /{business_id}/extendedcredits</code>.</li>
+    <li>Vincular: <code>POST /{credit_id}/whatsapp_credit_sharing_and_attach</code> com <code>waba_id</code> e <code>waba_currency</code>.</li>
+    <li>Verificar (opcional): <code>receiving_credential.id</code> = <code>primary_funding_id</code> da WABA.</li>
+   </ol>
+   <ul>
+    <li>Vinculada, a linha <b>não pode ser trocada</b>: crie outra WABA e migre os números.</li>
+    <li>Cancelar a linha afeta <b>todas</b> as WABAs do cliente compartilhadas com você.</li>
+    <li>⚠️ Moedas: o curso lista 6; a documentação já tem 16, com BRL desde 1º/07/2026.</li>
+   </ul></div>
+
+  <div class="card"><h3>Anúncios CTWA e API de Conversões</h3>
+   <ul>
+    <li><code>ctwa_clid</code> chega no <code>referral</code> do webhook <code>messages</code>, <b>só na primeira mensagem</b>. Guarde na hora.</li>
+    <li>Não vem quando: post orgânico, clique no desktop/web, ou a pessoa removeu o anúncio antes de enviar.</li>
+    <li>Enviar o evento: conjunto de dados → <code>dataset_id</code> (permissão <code>page_events</code>) → <code>POST /{dataset_id}/events</code> com <code>action_source: business_messaging</code>, <code>messaging_channel: whatsapp</code>, <code>page_id</code> e <code>ctwa_clid</code>.</li>
+    <li>UE, Reino Unido, Japão e Coreia do Sul: <b>eventos automáticos</b>.</li>
+    <li>Cada número pertence a <b>um só portfólio</b>.</li>
+   </ul></div>
+
+  <div class="card"><h3>Portfólio empresarial</h3>
+   <ul>
+    <li>Reúne ativos e controla acesso. Criar conta exige perfil pessoal do Facebook.</li>
+    <li>Três tipos de usuário: Pessoas, Parceiros e Usuários do sistema.</li>
+    <li>📘 <b>Compartilhar ativos com</b>: você dá acesso. <b>Solicitar ativos de</b>: você recebe. Cliente que cuida das campanhas e do faturamento → <b>solicite acesso</b> à conta de anúncios dele.</li>
+    <li>📘 O <b>ID da empresa</b> serve para adicionar uma agência.</li>
+    <li>Portfólio ≠ ativo: dá para ter controle total de uma conta de anúncios sem ter o do portfólio.</li>
+   </ul></div>
+
+  <div class="card"><h3>BSUID e nome de usuário <span class="tip">(fora do Guia)</span></h3>
+   <ul>
+    <li>BSUID: ID do usuário no escopo da empresa, no campo <code>user_id</code> do webhook. Use como chave do cliente; o telefone pode vir vazio.</li>
+    <li>Só vale dentro do mesmo portfólio. Não serve para autenticação com copiar código, um toque ou sem toque.</li>
+    <li>⚠️ O curso usa "BSUID" também como identificador de integração. Leia o contexto da pergunta.</li>
+   </ul></div>
+
+ </div>
+</section>
+
+<section id="area2">
+ <h2>Área 2 · Enviar mensagens</h2>
+ <p class="lead">Janela, limites, preços, modelos, componentes, tipos de mensagem e análises.</p>
+ <div class="grid">
+
+  <div class="card"><h3>Janela de atendimento</h3>
+   <p>A mensagem do <b>cliente</b> abre <b>24 horas</b>, e cada nova mensagem dele reinicia a contagem. Dentro: formato livre e modelo. Fora: <b>só modelo</b> (texto livre → erro 131047).</p>
+   <p>A janela é do par cliente + número, não de uma equipe.</p>
+   <div class="box g"><p>⚠️ Pegadinha do Guia (questão 12): "a <b>empresa</b> enviou mensagem nas últimas 24h" → gabarito do Guia: <b>formato livre e modelo</b>. 🌐 Pela documentação, só o cliente abre a janela.</p></div></div>
+
+  <div class="card"><h3>Consentimento e boas práticas</h3>
+   <ul>
+    <li><b>Opt-in</b> citando o WhatsApp e o nome da empresa.</li>
+    <li>Pedido de saída: atender e remover da lista.</li>
+    <li>Automação precisa de caminho rápido para um <b>humano</b>.</li>
+    <li>🎓 Marketing: no máximo 2 mensagens sem resposta e, de preferência, 1 por semana. Existe um teto por pessoa somando todas as empresas.</li>
+   </ul></div>
+
+  <div class="card"><h3>Limites de mensagens</h3>
+   <p><b>250 → 2.000 → 10.000 → 100.000 → ilimitado</b>. Conta pessoas únicas <b>fora da janela</b> em 24h móveis, no nível do <b>portfólio</b>, compartilhado por todos os números.</p>
+   <div class="box g"><p>De 250 para 2.000 sem verificar: 📘 2.000 <b>conversas únicas</b> em 30 dias · 🌐 2.000 <b>mensagens entregues</b> a pessoas únicas, fora da janela.</p></div>
+   <p>Depois de 2.000, sobe sozinho (em até 6h) com alta qualidade e uso de metade do limite em 7 dias.</p>
+   <p class="tip">⚠️ Uma lição do curso fala em 1.000. Guia e documentação: 2.000.</p></div>
+
+  <div class="card"><h3>Preços</h3>
+   <div class="box g"><ul>
+    <li>Serviço: 📘 gratuito · 🌐 1.000 grátis por número por mês, cobra a partir da 1.001ª (desde 1º/10/2026).</li>
+    <li>Utilidade na janela de 24h: 📘 gratuita · 🌐 cobrada desde 1º/10/2026.</li>
+    <li>Cobrança por mensagem: 📘 abr/2025 · 🌐 1º/07/2025.</li></ul></div>
+   <ul>
+    <li>Por mensagem <b>entregue</b>, pela categoria e pelo país do destinatário. Mensagem do cliente nunca é cobrada.</li>
+    <li>Desconto por volume: só <b>utilidade e autenticação</b>.</li>
+   </ul></div>
+
+  <div class="card"><h3>Categorias: casos que confundem</h3>
+   <table class="stack"><thead><tr><th>Mensagem</th><th>Categoria</th></tr></thead><tbody>
+    <tr><td>Atualização do pedido + cupom</td><td>Marketing (misto)</td></tr>
+    <tr><td>Só "Parabéns!"</td><td>Marketing (vago)</td></tr>
+    <tr><td>Carrinho abandonado</td><td>Marketing</td></tr>
+    <tr><td>Confirmação de opt-in ou opt-out</td><td>Utilidade</td></tr>
+    <tr><td>Pesquisa sobre um pedido feito</td><td>Utilidade</td></tr>
+    <tr><td>Link para verificar e-mail</td><td>Utilidade</td></tr>
+    <tr><td>Redefinir senha com botão de copiar</td><td>Autenticação</td></tr>
+   </tbody></table>
+   <p><b>Autenticação:</b> texto fixo, botão de código obrigatório, sem URL, mídia ou emoji, parâmetros de até 15 caracteres.</p>
+   <p><code>allow_category_change</code>: <b>true</b> reclassifica e aprova; <b>false</b> rejeita (corrija o conteúdo).</p></div>
+
+  <div class="card"><h3>Criar, editar e excluir</h3>
+   <ul>
+    <li>Nome: minúsculas, números e sublinhado. Com variáveis ou mídia, <b>amostras</b> obrigatórias.</li>
+    <li>Editável: aprovado, rejeitado ou pausado; só <b>categoria ou componentes</b>. Aprovado <b>não muda de categoria</b>.</li>
+    <li>Aprovado: <b>1 edição em 24h</b>, até <b>10 em 30 dias</b>. Rejeitado ou pausado: sem limite.</li>
+    <li>Excluir por nome apaga <b>todos os idiomas</b>. O nome fica bloqueado por <b>30 dias</b>.</li>
+   </ul></div>
+
+  <div class="card"><h3>Aprovação, status e ritmo</h3>
+   <ul>
+    <li>Análise em até <b>24 horas</b>.</li>
+    <li>Ativo (pendente, alta, média, baixa) envia; <b>pausado</b> e <b>desativado</b> não. Desativado após <b>três pausas</b>.</li>
+    <li>Rejeição comum: variáveis fora de sequência ou com <code>#</code> <code>$</code> <code>%</code>, conteúdo duplicado, pedido de dado sensível completo.</li>
+    <li><b>Regularidade (pacing):</b> entrega uma parte, segura o resto e observa. Sinal ruim → descarta o restante (status <code>failed</code> 132015) e pausa.</li>
+    <li>📘 O Guia ainda cita o status <b>sinalizado</b>; 🎓 o curso diz que foi descontinuado.</li>
+   </ul></div>
+
+  <div class="card"><h3>Componentes e botões</h3>
+   <table class="stack"><thead><tr><th>Componente</th><th>Limite</th></tr></thead><tbody>
+    <tr><td>Cabeçalho (texto, mídia, localização)</td><td>60 caracteres, 1 variável</td></tr>
+    <tr><td><b>Corpo</b> (único obrigatório)</td><td><b>1.024</b> caracteres</td></tr>
+    <tr><td>Rodapé</td><td>60 caracteres, sem variável</td></tr>
+    <tr><td>Botões</td><td>10 no total; texto até 25 caracteres</td></tr>
+   </tbody></table>
+   <ul>
+    <li>URL até 2 · telefone 1 · copiar código 1 · Flow 1 · resposta rápida até 10.</li>
+    <li>Mais de 3 botões: aparecem 2 e "Ver todas as opções". Respostas rápidas ficam <b>agrupadas</b>.</li>
+    <li>⚠️ Mensagem <b>interativa</b> de formato livre: até 3 botões.</li>
+    <li>Oferta por tempo limitado e cupom: só marketing. Carrossel: até 10 cartões.</li>
+   </ul></div>
+
+  <div class="card"><h3>Tipos de mensagem</h3>
+   <p><code>POST /{phone_number_id}/messages</code>, sempre com <code>messaging_product: "whatsapp"</code> e <code>to</code>. O valor de <code>type</code> diz qual objeto vem a seguir.</p>
+   <ul>
+    <li>Texto até 4.096 caracteres. Mídia por <code>id</code> ou <code>link</code>.</li>
+    <li>Modelo exige <code>name</code> e <code>language</code>. Reação exige <code>message_id</code> e <code>emoji</code>.</li>
+    <li>A resposta traz o ID da mensagem: é só o aceite; a entrega vem pelo webhook.</li>
+    <li>⚠️ Quem envia é a <b>API de Nuvem</b>, não a de Gerenciamento.</li>
+   </ul></div>
+
+  <div class="card"><h3>Análises</h3>
+   <table class="stack"><thead><tr><th>Campo</th><th>Para quê</th><th>Granularidade</th></tr></thead><tbody>
+    <tr><td><code>analytics</code></td><td>Enviadas e entregues</td><td>HALF_HOUR, DAY, MONTH</td></tr>
+    <tr><td><code>conversation_analytics</code></td><td>📘 Conversas e custos</td><td>HALF_HOUR, DAILY, MONTHLY</td></tr>
+    <tr><td><code>template_analytics</code></td><td>Cada modelo: enviados, entregues, lidos, cliques, custo</td><td>DAILY, 90 dias</td></tr>
+   </tbody></table>
+   <ul>
+    <li>Análise de modelos precisa ser <b>ativada</b> e depois não desativa.</li>
+    <li>Cliques: só botões de URL e resposta rápida. <code>COST</code> não aparece para quem é faturado por parceiro.</li>
+   </ul></div>
+
+ </div>
+</section>
+
+<section id="area3">
+ <h2>Área 3 · Suporte técnico contínuo</h2>
+ <p class="lead">Diagnóstico, qualidade, erros, acesso, migração, limites, verificação e escalação.</p>
+ <div class="grid">
+
+  <div class="card"><h3>Roteiro de diagnóstico</h3><ol style="margin:0;padding-left:20px">
+   <li>A API devolveu erro? Leia <code>code</code> e <code>details</code>.</li>
+   <li>Devolveu 200 e não chegou? Veja o status no webhook <code>messages</code>.</li>
+   <li>Sem status? Seu endpoint respondeu 200 a tempo? A Meta reenvia.</li>
+   <li>Tudo certo do seu lado? Página de status da plataforma.</li>
+   <li>Sem incidente? Tíquete com o <code>fbtrace_id</code>.</li></ol></div>
+
+  <div class="card"><h3>Qualidade</h3>
+   <ul>
+    <li>Pesa: <b>taxa de leitura</b>, bloqueios e denúncias.</li>
+    <li>Monitore por webhook (tempo real, sem gastar limite de chamadas), assinado <b>em cada WABA</b>.</li>
+    <li>Principal nos primeiros <b>60 a 65 caracteres</b> (🎓).</li>
+    <li>🎓 A qualidade do número não reduz mais o limite, mas qualidade baixa <b>impede subir</b>.</li>
+   </ul></div>
+
+  <div class="card"><h3>Tratamento de erros</h3>
+   <p>Erros vêm de forma <b>síncrona</b> (resposta da API) e <b>assíncrona</b> (webhook): monitore as duas.</p>
+   <p><b>Macete:</b> programe com <code>code</code> e <code>details</code>; abra tíquete com <code>fbtrace_id</code>. Não use o título em <code>message</code>, que pode mudar. <code>error_subcode</code> é obsoleto desde a v16.0.</p></div>
+
+  <div class="card"><h3>Códigos de erro</h3>
+   <table class="stack"><thead><tr><th>Código</th><th>Problema</th><th>Ação</th></tr></thead><tbody>
+    <tr><td>0 / <b>190</b></td><td>Autenticação / token expirado</td><td>Gerar novo token</td></tr>
+    <tr><td>3, 10, 200–299, 131005</td><td>Permissão</td><td>Depurador de token</td></tr>
+    <tr><td><b>132000</b></td><td><b>Quantidade</b> de variáveis</td><td>Enviar todas</td></tr>
+    <tr><td><b>132001</b></td><td>Modelo inexistente no idioma ou não aprovado (HTTP 404)</td><td>Conferir nome, idioma, aprovação</td></tr>
+    <tr><td>132012</td><td><b>Formato</b> da variável</td><td>Ajustar ao modelo</td></tr>
+    <tr><td>132015 / 132016</td><td>Pausado / desativado de vez</td><td>Editar / criar outro</td></tr>
+    <tr><td>130429</td><td>Muitas mensagens em pouco tempo</td><td>Desacelerar</td></tr>
+    <tr><td>131026</td><td>Não entregue (fora do WhatsApp)</td><td>Limpar a lista</td></tr>
+    <tr><td>131047</td><td>Mais de 24h sem mensagem do cliente</td><td>Enviar modelo</td></tr>
+   </tbody></table></div>
+
+  <div class="card"><h3>Acesso e permissões</h3>
+   <ul>
+    <li>Pagamento com usuário do sistema falha → função de <b>Editor financeiro</b>.</li>
+    <li>Token sem permissão → gerar outro com <code>whatsapp_business_management</code> e <code>whatsapp_business_messaging</code>.</li>
+    <li>0800 ou número universal podem não receber o código.</li>
+    <li><b>Nunca envie o token</b> ao suporte: envie a resposta do <code>debug_token</code>.</li>
+   </ul></div>
+
+  <div class="card"><h3>Migração: checklist</h3>
+   <ul>
+    <li>Portfólio <b>verificado</b>, WABA aprovada, pagamento válido.</li>
+    <li>Confirmação em duas etapas <b>desativada</b> (causa nº 1 de falha).</li>
+    <li>Nome aprovado e parceiros avisados.</li>
+    <li>Número de teste não migra; migrado só funciona na API de Nuvem.</li>
+    <li>Depois, um parceiro parou de receber eventos? Primeira hipótese: <b>assinatura de webhook</b>.</li>
+   </ul></div>
+
+  <div class="card"><h3>Limites de números e da API</h3>
+   <ul>
+    <li>Números: <b>2</b> por portfólio, depois até <b>20</b>; acima, Suporte Direto.</li>
+    <li>De 2 para 20 sem verificar: 📘 <b>1.000 conversas</b> em 30 dias com alta qualidade · 🌐 atingir o limite de 2.000 mensagens.</li>
+    <li>Criação de modelos: 100 por hora. Gerenciamento: 5.000 por hora por app e WABA ativa.</li>
+   </ul></div>
+
+  <div class="card"><h3>Verificação da empresa</h3>
+   <ul>
+    <li>📘 Requisito: <b>endereço físico</b>. Propósito: confirmar que a empresa é real; limites maiores são consequência.</li>
+    <li>Central de Segurança, com <b>controle total</b> do portfólio. Prazo: 10 minutos a <b>14 dias úteis</b>.</li>
+    <li>Alterar dados da empresa obriga a <b>verificar de novo</b>. Pedido de informação: responder em 1 semana.</li>
+    <li>Documento com nome, endereço ou telefone diferente: deixar <b>idêntico</b> ao das configurações.</li>
+   </ul></div>
+
+  <div class="card"><h3>Escalação</h3>
+   <table class="stack"><thead><tr><th>Quem</th><th>Canal</th></tr></thead><tbody>
+    <tr><td>Parceiro de soluções ou gerenciado</td><td><b>Suporte Direto</b> (1ª resposta em até 24h úteis)</td></tr>
+    <tr><td>Desenvolvedor direto ou sem contrato</td><td>Suporte ao desenvolvedor + Comunidade</td></tr>
+   </tbody></table>
+   <p><b>Gravidade conta a abrangência:</b> 100% parado = Crítico · maioria falhando = Urgente · falhas menores, mesmo de um VIP = Padrão · já resolvido com pendências = Mitigado.</p></div>
+
+ </div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.nums div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--soft)}
+.nums b{display:block;font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:26px;color:var(--green2);line-height:1.1}
+.nums span{font-size:14px}
+</style>
+<section id="numeros">
+ <h2>Números para decorar</h2>
+ <p class="lead">Leia na véspera.</p>
+ <div class="nums" id="nums"></div>
+</section>
+
+<style>
+details.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+details.q summary{cursor:pointer;font-weight:600;min-height:28px}
+details.q[open] summary{margin-bottom:6px}
+details.q p{margin:0;color:var(--ink)}
+.qa-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.qa-tools button{font:600 14px Inter;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;min-height:44px;cursor:pointer}
+.qa-tools button:focus-visible{outline:2px solid var(--green2)}
+</style>
+<section id="perguntas">
+ <h2>Perguntas rápidas</h2>
+ <p class="lead">Tente responder antes de abrir.</p>
+ <div class="qa-tools"><button id="openAll">Abrir todas</button><button id="closeAll">Fechar todas</button></div>
+ <div id="qa"></div>
+</section>
+
+</main>
+
+<style>footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:13px;text-align:center}</style>
+<footer>Resumo montado em 16/12/2026 a partir do Guia de Estudo (dez/2025), dos cursos do Blueprint e da documentação da Meta. Relato da prova: informal, não oficial.<br><br>Desenvolvido por <strong>Paulo Vitor Temoteo Araújo</strong> · <a href="https://github.com/pvitu" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/pvitu/" target="_blank" rel="noopener">LinkedIn</a></footer>
+
+<script>
+{
+const NUMS = [
+ ["250","Limite inicial de pessoas únicas em 24h, fora da janela"],["2.000","Próximo nível do limite de mensagens"],
+ ["24 h","Janela de atendimento; análise de modelo; 1ª resposta do Suporte Direto"],["72 h · 7 dias","Janela gratuita do anúncio: 📘 época do Guia · 🌐 hoje"],
+ ["2 → 20","Números por portfólio"],["5","Destinatários no ambiente de teste"],["6","Dígitos do código de verificação do número"],
+ ["5.000/h","API de Gerenciamento, por app e WABA ativa"],["100/h","Criação de modelos"],["60 dias","Token de sistema que expira"],
+ ["7 dias · 36 h","Reenvio de webhook: 🌐 documentação · 🎓 curso"],["3×+1×","Capacidade do webhook (enviadas e recebidas)"],
+ ["1 em 24 h · 10 em 30 dias","Edições de modelo aprovado"],["30 dias","Nome de modelo excluído bloqueado"],["3","Pausas até desativar"],
+ ["1.024 · 60 · 60 · 25","Corpo · cabeçalho · rodapé · botão"],["4.096","Caracteres de texto livre"],["90 dias","Histórico da análise de modelos"],
+ ["10 min a 14 dias úteis","Verificação da empresa"],["3 a 75 dias","Acesso temporário ao portfólio (🎓)"],["1.000/mês","🌐 Serviço grátis por número"]
+];
+document.getElementById("nums").innerHTML = NUMS.map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join("");
+
+const QA = [
+ ["🔥 Cliente veio do anúncio, a empresa respondeu em 1 hora. No dia seguinte, envia um modelo de marketing. É cobrado?","Não. Dentro da janela de entrada gratuita, nenhum modelo é cobrado."],
+ ["🔥 Cliente veio do anúncio, a empresa respondeu e ele sumiu. 48h depois, dá para mandar texto livre grátis?","Não. A janela de atendimento fechou: só modelo, que sai sem custo porque a janela gratuita segue aberta."],
+ ["🔥 Um colaborador deve ver faturas e pagamentos, sem editar. Qual função?","Analista financeiro (📘). Quem edita é o Editor financeiro."],
+ ["🔥 Um desenvolvedor da equipe não consegue enviar o app para análise. Por quê?","Só o Administrador do app pode enviar."],
+ ["🔥 Como pedir os últimos 30 dias de todos os números e países?","analytics com start (agora − 30 dias), end (agora) e granularity, sem phone_numbers, country_codes e product_types."],
+ ["🔥 Qual campo traz conversas e custos?","📘 conversation_analytics. 🌐 Hoje, pricing_analytics."],
+ ["🔥 \"Seu pedido 123 chegou! Use VOLTE10 na próxima compra.\" Qual categoria?","Marketing: o cupom torna o conteúdo misto."],
+ ["A API respondeu 200 OK, mas o cliente não recebeu. Onde investigar?","No webhook messages. O 200 confirma só o aceite."],
+ ["Seu cliente usa um provedor de tecnologia. Quem fornece a forma de pagamento?","O próprio cliente: provedor de tecnologia não tem linha de crédito."],
+ ["A compra ocorreu 2 dias após o clique, mas o ctwa_clid não foi salvo. Dá para recuperar?","Não. Ele vem só na primeira mensagem."],
+ ["O cliente quer trocar a linha de crédito vinculada à WABA. Caminho?","Criar uma nova WABA com a linha desejada e migrar os números."],
+ ["O que se devolve no GET e no POST do webhook?","GET: o hub.challenge, depois de conferir o token. POST: 200 OK."],
+ ["Cliente na Alemanha quer otimizar anúncios por compra. O que recomendar?","Eventos automáticos: a API de Conversões para mensagens não está disponível na UE."],
+ ["O cliente escreveu há 30 horas. Como falar com ele?","Só com modelo."],
+ ["Um portfólio tem 4 números e limite de 2.000. Quanto cada número alcança?","Os 2.000 são compartilhados por todos."],
+ ["Quer mudar a categoria de um modelo aprovado. Pode?","Não. Crie outro modelo."],
+ ["A API recusou os botões \"Sim\", \"Ver site\", \"Não\". Por quê?","As respostas rápidas estão separadas por um botão de URL: precisam ficar agrupadas."],
+ ["Parte da campanha falhou com 132015. O que ocorreu?","O modelo foi pausado por baixa qualidade, possivelmente durante a regularidade."],
+ ["O envio falha com 190. Rever permissões resolve?","Não. O token expirou: gere outro."],
+ ["O modelo tem 3 variáveis e a chamada enviou 2. Qual código?","132000."],
+ ["O principal cliente não recebe, mas 98% dos envios funcionam. Gravidade?","Padrão: conta a abrangência."],
+ ["O suporte pede dados do token. O que enviar?","A resposta do debug_token, nunca o token."],
+ ["Um modelo retorna 132016. Editar resolve?","Não. Desativado de vez: crie outro com conteúdo diferente."],
+ ["A empresa verificada mudou de endereço. Há impacto?","Sim: precisa verificar de novo."]
+];
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+document.getElementById("qa").innerHTML = QA.map(([q,a])=>`<details class="q"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+const all = o => document.querySelectorAll("details.q").forEach(d => d.open = o);
+document.getElementById("openAll").onclick = () => all(true);
+document.getElementById("closeAll").onclick = () => all(false);
+}
+</script>
+<style>body{padding-bottom:72px}</style>
+<a href="index.html" id="appHome" aria-label="Voltar ao início" style="position:fixed;left:14px;bottom:16px;z-index:50;display:flex;align-items:center;gap:6px;background:#00463c;color:#fff;text-decoration:none;font:600 14px system-ui,sans-serif;padding:11px 16px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.25)">&#8962; Início</a>
+</body>
+</html>

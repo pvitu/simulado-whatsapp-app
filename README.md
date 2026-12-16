@@ -19,7 +19,8 @@ app/src/main/
 ├── assets/www/            ← conteúdo (HTML, CSS e JavaScript)
 │   ├── index.html         ← tela inicial
 │   ├── guia.html          ← guia de estudo
-│   └── simulado.html      ← simulado + relatório de erros
+│   ├── resumos.html       ← resumos, temas que caíram e perguntas rápidas
+│   └── simulado.html      ← simulado, flashcards e relatório de erros
 ├── java/br/com/pvitu/simuladowhatsapp/
 │   ├── MainActivity.java  ← WebView que mostra as páginas
 │   └── AndroidBridge.java ← funções Java chamadas pelo JavaScript (compartilhar/copiar)

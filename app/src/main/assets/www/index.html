@@ -32,35 +32,41 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 24px}
 <header class="top">
  <small>META CERTIFIED · WHATSAPP BUSINESS</small>
  <h1>Implementação Técnica</h1>
- <p>Guia de estudo e simulado de 60 questões. Nota mínima: 70%.</p>
+ <p>Resumos, guia de estudo, simulado de 60 questões e flashcards. Nota mínima: 70%.</p>
 </header>
 <main class="wrap">
+ <a class="card" href="resumos.html">
+  <div class="ic" style="background:#ffe1d9">🔥</div>
+  <h2>Resumos</h2>
+  <p>O que caiu na prova, as três áreas da trilha em resumo, números para decorar e perguntas rápidas.</p>
+  <div class="go">Ler resumos →</div>
+ </a>
  <a class="card" href="guia.html">
   <div class="ic" style="background:#e6f5c8">📘</div>
   <h2>Guia de estudo</h2>
-  <p>15 temas da prova com conceitos-chave, códigos de webhook e API, pegadinhas e links.</p>
+  <p>15 temas com conceitos-chave, códigos, pegadinhas e links. Mostra onde o Guia e a documentação divergem.</p>
   <div class="go">Abrir guia →</div>
  </a>
  <a class="card" href="simulado.html">
   <div class="ic" style="background:#ffe9e5">📝</div>
   <h2>Simulado</h2>
-  <p id="simDesc">60 questões com explicação imediata ao errar, resultado por tema e relatório dos erros.</p>
+  <p id="simDesc">60 questões pelo gabarito do Guia, 12 delas dos temas que caíram, com explicação imediata e relatório dos erros.</p>
   <div class="go" id="simGo">Fazer simulado →</div>
  </a>
  <a class="card" href="simulado.html#flashcards">
   <div class="ic" style="background:#fff3c4">🗂️</div>
   <h2>Flashcards</h2>
-  <p>124 perguntas rápidas sobre os conceitos fundamentais de cada tema. Toque para ver a resposta.</p>
+  <p>169 perguntas rápidas por tema, com um baralho só dos temas que caíram na prova. Toque para ver a resposta.</p>
   <div class="go">Treinar →</div>
  </a>
  <div class="status" id="hist" hidden></div>
 </main>
-<footer>Desenvolvido por <strong>Paulo Vitor Temoteo Araújo</strong> · <a href="https://github.com/pvitu" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/pvitu/" target="_blank" rel="noopener">LinkedIn</a><br>Material de estudo · conteúdo revisado em 10/12/2026</footer>
+<footer>Desenvolvido por <strong>Paulo Vitor Temoteo Araújo</strong> · <a href="https://github.com/pvitu" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/pvitu/" target="_blank" rel="noopener">LinkedIn</a><br>Material de estudo · conteúdo revisado em 16/12/2026</footer>
 <script>
 {
   let H = [], cur = null;
   try { H = JSON.parse(localStorage.getItem("simulado-wa-tech-hist")) || []; } catch (e) {}
-  try { cur = JSON.parse(localStorage.getItem("simulado-wa-tech-v1")); } catch (e) {}
+  try { cur = JSON.parse(localStorage.getItem("simulado-wa-tech-v2")); } catch (e) {}
   if (cur && cur.order && !cur.done) {
     const n = cur.ans.filter(a => a.length).length;
     document.getElementById("simGo").textContent = `Continuar prova (${n}/${cur.order.length} respondidas) →`;
